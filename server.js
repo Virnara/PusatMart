@@ -1,110 +1,284 @@
 const express = require("express");
-const { MongoClient } = require("mongodb");
+const { MongoClient, ObjectId } = require("mongodb");
 const path = require("path");
 
 const app = express();
 const PORT = 3000;
 const MONGO_URI = "mongodb://127.0.0.1:27017";
 
-app.use(express.json());
+app.use(express.json({ limit: "10mb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
 let client;
 
-// Konfigurasi 16 Toko Anggota sesuai Tabel Bab 2 & Bab 3 Dokumen Draft UTS
-const KONFIGURASI_16_TOKO = [
-  // Kelompok 1 - Fashion (Jalur Sub-Tim 3A: Uta, Wisnu, Jusan, Hassan)
-  { kode_toko: "TK-K1-01", pemilik_anggota: "Abdurrahman", asal_kelompok: "Kelompok 1", sub_tim: "Sub-Tim 3A", kategori_usaha: "Fashion", nama_database: "db_k1_abdurrahman", nama_collection: "produk", nama_toko: "Abdurrahman Menswear", sample: { kode_barang: "FSH-01", nama_produk: "Kemeja Koko Linen Putih", harga: 135000, stok: 20 } },
-  { kode_toko: "TK-K1-02", pemilik_anggota: "Maulana", asal_kelompok: "Kelompok 1", sub_tim: "Sub-Tim 3A", kategori_usaha: "Fashion", nama_database: "db_k1_maulana", nama_collection: "produk", nama_toko: "Maulana Denim Co.", sample: { kode_barang: "FSH-02", nama_produk: "Jaket Denim Washed", harga: 240000, stok: 15 } },
-  { kode_toko: "TK-K1-03", pemilik_anggota: "Maul", asal_kelompok: "Kelompok 1", sub_tim: "Sub-Tim 3A", kategori_usaha: "Fashion", nama_database: "db_k1_maul", nama_collection: "produk", nama_toko: "Maul Streetwear", sample: { kode_barang: "FSH-03", nama_produk: "Hoodie Boxy Fleece Hitam", harga: 185000, stok: 25 } },
-  { kode_toko: "TK-K1-04", pemilik_anggota: "Karin", asal_kelompok: "Kelompok 1", sub_tim: "Sub-Tim 3A", kategori_usaha: "Fashion", nama_database: "db_k1_karin", nama_collection: "produk", nama_toko: "Karin Apparel Studio", sample: { kode_barang: "FSH-04", nama_produk: "Blazer Kasual Wanita", harga: 145000, stok: 18 } },
-  { kode_toko: "TK-K1-05", pemilik_anggota: "Mozza", asal_kelompok: "Kelompok 1", sub_tim: "Sub-Tim 3A", kategori_usaha: "Fashion", nama_database: "db_k1_mozza", nama_collection: "produk", nama_toko: "Mozza Hijab & Scarf", sample: { kode_barang: "FSH-05", nama_produk: "Pashmina Silk Premium", harga: 65000, stok: 40 } },
-  { kode_toko: "TK-K1-06", pemilik_anggota: "Zidan", asal_kelompok: "Kelompok 1", sub_tim: "Sub-Tim 3A", kategori_usaha: "Fashion", nama_database: "db_k1_zidan", nama_collection: "produk", nama_toko: "Zidan Footwear", sample: { kode_barang: "FSH-06", nama_produk: "Sneakers Kanvas Low-Cut", harga: 210000, stok: 14 } },
-  { kode_toko: "TK-K1-07", pemilik_anggota: "Chika", asal_kelompok: "Kelompok 1", sub_tim: "Sub-Tim 3A", kategori_usaha: "Fashion", nama_database: "db_k1_chika", nama_collection: "produk", nama_toko: "Chika Boutique", sample: { kode_barang: "FSH-07", nama_produk: "Cardigan Rajut Pastel", harga: 115000, stok: 22 } },
-  { kode_toko: "TK-K1-08", pemilik_anggota: "Bagus", asal_kelompok: "Kelompok 1", sub_tim: "Sub-Tim 3A", kategori_usaha: "Fashion", nama_database: "db_k1_bagus", nama_collection: "produk", nama_toko: "Bagus Basic Tee", sample: { kode_barang: "FSH-08", nama_produk: "Kaos Cotton Combed 24s", harga: 75000, stok: 35 } },
-
-  // Kelompok 2 - Alat Rumah Tangga (Jalur Sub-Tim 3B: Apiat, Iya, Radel, Rishy)
-  { kode_toko: "TK-K2-01", pemilik_anggota: "Anisa", asal_kelompok: "Kelompok 2", sub_tim: "Sub-Tim 3B", kategori_usaha: "Alat Rumah Tangga", nama_database: "db_k2_anisa", nama_collection: "produk", nama_toko: "Anisa Home Living", sample: { sku: "RT-01", nama_item: "Set Toples Kaca Kedap Udara", harga_satuan: 95000, stok: 30 } },
-  { kode_toko: "TK-K2-02", pemilik_anggota: "Farid", asal_kelompok: "Kelompok 2", sub_tim: "Sub-Tim 3B", kategori_usaha: "Alat Rumah Tangga", nama_database: "db_k2_farid", nama_collection: "produk", nama_toko: "Farid Perkakas Rumah", sample: { sku: "RT-02", nama_item: "Rak Dapur Stainless 3 Susun", harga_satuan: 165000, stok: 16 } },
-  { kode_toko: "TK-K2-03", pemilik_anggota: "April", asal_kelompok: "Kelompok 2", sub_tim: "Sub-Tim 3B", kategori_usaha: "Alat Rumah Tangga", nama_database: "db_k2_april", nama_collection: "produk", nama_toko: "April Kitchen Corner", sample: { sku: "RT-03", nama_item: "Wajan Anti Lengket 28cm", harga_satuan: 140000, stok: 20 } },
-  { kode_toko: "TK-K2-04", pemilik_anggota: "Abrar", asal_kelompok: "Kelompok 2", sub_tim: "Sub-Tim 3B", kategori_usaha: "Alat Rumah Tangga", nama_database: "db_k2_abrar", nama_collection: "produk", nama_toko: "Abrar Clean & Tidy", sample: { sku: "RT-04", nama_item: "Alat Pel Lantai Spin Mop", harga_satuan: 125000, stok: 19 } },
-  { kode_toko: "TK-K2-05", pemilik_anggota: "Azza", asal_kelompok: "Kelompok 2", sub_tim: "Sub-Tim 3B", kategori_usaha: "Alat Rumah Tangga", nama_database: "db_k2_azza", nama_collection: "produk", nama_toko: "Azza Cozy Room", sample: { sku: "RT-05", nama_item: "Lampu Meja Tidur Minimalis", harga_satuan: 85000, stok: 24 } },
-  { kode_toko: "TK-K2-06", pemilik_anggota: "Ridwan", asal_kelompok: "Kelompok 2", sub_tim: "Sub-Tim 3B", kategori_usaha: "Alat Rumah Tangga", nama_database: "db_k2_ridwan", nama_collection: "produk", nama_toko: "Ridwan Elektronik Rumah", sample: { sku: "RT-06", nama_item: "Teko Listrik Pemanas Air 1.8L", harga_satuan: 110000, stok: 28 } },
-  { kode_toko: "TK-K2-07", pemilik_anggota: "Farrel", asal_kelompok: "Kelompok 2", sub_tim: "Sub-Tim 3B", kategori_usaha: "Alat Rumah Tangga", nama_database: "db_k2_farrel", nama_collection: "produk", nama_toko: "Farrel Storage Mart", sample: { sku: "RT-07", nama_item: "Container Box Lipat 50L", harga_satuan: 78000, stok: 32 } },
-  { kode_toko: "TK-K2-08", pemilik_anggota: "Ahmad", asal_kelompok: "Kelompok 2", sub_tim: "Sub-Tim 3B", kategori_usaha: "Alat Rumah Tangga", nama_database: "db_k2_ahmad", nama_collection: "produk", nama_toko: "Ahmad Dapur Sehat", sample: { sku: "RT-08", nama_item: "Blender Portable Mini USB", harga_satuan: 90000, stok: 25 } }
+// Konfigurasi langsung mengarah ke 6 database asli milik anggota Kelompok 2
+const KONFIGURASI_TOKO = [
+  {
+    kode_toko: "TK-K2-01",
+    pemilik_anggota: "Anisa",
+    asal_kelompok: "Kelompok 2",
+    sub_tim: "Sub-Tim 3B",
+    kategori_usaha: "Minimarket & Jajanan",
+    nama_database: "db_serbaserbi",
+    kandidat_collection: ["products", "produk", "Products"],
+    nama_toko: "Serba Serbi",
+    tema_warna: "emerald"
+  },
+  {
+    kode_toko: "TK-K2-02",
+    pemilik_anggota: "Abrar",
+    asal_kelompok: "Kelompok 2",
+    sub_tim: "Sub-Tim 3B",
+    kategori_usaha: "Sembako & Gas Galon",
+    nama_database: "db_sembako_teung",
+    kandidat_collection: ["Products", "products", "produk"],
+    nama_toko: "Toko Sembako Teung",
+    tema_warna: "amber"
+  },
+  {
+    kode_toko: "TK-K2-03",
+    pemilik_anggota: "Azza",
+    asal_kelompok: "Kelompok 2",
+    sub_tim: "Sub-Tim 3B",
+    kategori_usaha: "Bahan Pokok & Dapur",
+    nama_database: "db_lumora_mart",
+    kandidat_collection: ["produk", "products", "Products"],
+    nama_toko: "Lumora Mart",
+    tema_warna: "sky"
+  },
+  {
+    kode_toko: "TK-K2-04",
+    pemilik_anggota: "Ridwan",
+    asal_kelompok: "Kelompok 2",
+    sub_tim: "Sub-Tim 3B",
+    kategori_usaha: "Sembako & Harian",
+    nama_database: "db_toko_sembako_makyun",
+    kandidat_collection: ["Products", "products", "produk"],
+    nama_toko: "Toko Sembako Makyun",
+    tema_warna: "violet"
+  },
+  {
+    kode_toko: "TK-K2-05",
+    pemilik_anggota: "April",
+    asal_kelompok: "Kelompok 2",
+    sub_tim: "Sub-Tim 3B",
+    kategori_usaha: "Sembako & Kebutuhan Pokok",
+    nama_database: "db_april_mart",
+    kandidat_collection: ["produk", "products", "Products"],
+    nama_toko: "April Mart",
+    tema_warna: "rose"
+  },
+  {
+    kode_toko: "TK-K2-06",
+    pemilik_anggota: "Farid",
+    asal_kelompok: "Kelompok 2",
+    sub_tim: "Sub-Tim 3B",
+    kategori_usaha: "Grosir Sembako & Bahan Dapur",
+    nama_database: "db_sinaloa",
+    kandidat_collection: ["SINALOA_Produk", "produk", "Produk", "products", "Products"],
+    nama_toko: "Sinaloa",
+    tema_warna: "cyan"
+  }
 ];
 
-// Fungsi mengisi data simulasi ke 16 database anggota (K1 pakai skema kode_barang, K2 pakai skema sku)
-async function seed16DatabaseAnggota() {
-  for (const toko of KONFIGURASI_16_TOKO) {
-    const dbAnggota = client.db(toko.nama_database);
-    const col = dbAnggota.collection(toko.nama_collection);
-    await col.deleteMany({});
+const MAP_KATEGORI_APRIL = {
+  "KAT-01": "Beras",
+  "KAT-02": "Minyak Goreng",
+  "KAT-03": "Gula & Tepung",
+  "KAT-04": "Telur",
+  "KAT-05": "Mie Instan",
+  "KAT-06": "Bumbu & Kecap",
+  "KAT-07": "Minuman & Kopi",
+  "KAT-08": "Perlengkapan Mandi"
+};
 
-    if (toko.asal_kelompok === "Kelompok 1") {
-      await col.insertOne({
-        kode_barang: toko.sample.kode_barang,
-        nama_toko: toko.nama_toko,
-        nama_produk: toko.sample.nama_produk,
-        harga: toko.sample.harga,
-        stok: toko.sample.stok
-      });
+function ekstrakObjectIdHex(idField) {
+  if (!idField) return null;
+  if (typeof idField === "string") return idField;
+  if (idField.$oid) return String(idField.$oid);
+  if (typeof idField.toHexString === "function") return idField.toHexString();
+  return String(idField);
+}
+
+function normalisasiDokumenCompass(doc) {
+  const hasil = { ...doc };
+  if (hasil._id && typeof hasil._id === "object" && hasil._id.$oid) {
+    if (ObjectId.isValid(hasil._id.$oid)) {
+      hasil._id = new ObjectId(hasil._id.$oid);
     } else {
-      await col.insertOne({
-        sku: toko.sample.sku,
-        asal_toko: toko.nama_toko,
-        nama_item: toko.sample.nama_item,
-        harga_satuan: toko.sample.harga_satuan,
-        stok: toko.sample.stok
-      });
+      delete hasil._id;
     }
+  }
+  for (const [k, v] of Object.entries(hasil)) {
+    if (v && typeof v === "object" && v.$date) {
+      hasil[k] = new Date(v.$date);
+    }
+  }
+  return hasil;
+}
+
+// Deteksi otomatis nama collection produk di dalam setiap database anggota
+async function deteksiCollectionProduk(dbSumber, kandidatList = []) {
+  const cols = await dbSumber.listCollections().toArray();
+  const namaCols = cols.map((c) => c.name);
+
+  for (const kandidat of kandidatList) {
+    if (namaCols.includes(kandidat)) return kandidat;
+  }
+  const nonSystem = namaCols.filter(
+    (n) => !n.startsWith("system.") && !n.toLowerCase().includes("transak") && !n.toLowerCase().includes("transaction")
+  );
+  if (nonSystem.length >= 1) return nonSystem[0];
+  if (namaCols.length >= 1) return namaCols[0];
+  return kandidatList[0] || "produk";
+}
+
+function transformasiSchemaProduk(item, toko, namaCollectionAktual) {
+  let fieldKodeAsli = "sku";
+  let kodeAsliTipe = "string";
+  let kodeVal = "";
+  const isCustomStringId = typeof item._id === "string";
+  const rawOid = ekstrakObjectIdHex(item._id);
+
+  if (item.kode_barang !== undefined) {
+    fieldKodeAsli = "kode_barang";
+    kodeAsliTipe = typeof item.kode_barang;
+    kodeVal = String(item.kode_barang);
+  } else if (item.sku !== undefined) {
+    fieldKodeAsli = "sku";
+    kodeAsliTipe = typeof item.sku;
+    kodeVal = String(item.sku);
+  } else if (item.id_produk !== undefined) {
+    fieldKodeAsli = "id_produk";
+    kodeAsliTipe = typeof item.id_produk;
+    kodeVal = String(item.id_produk);
+  } else if (item.kode_produk !== undefined) {
+    fieldKodeAsli = "kode_produk";
+    kodeAsliTipe = typeof item.kode_produk;
+    kodeVal = String(item.kode_produk);
+  } else if (item.id !== undefined) {
+    fieldKodeAsli = "id";
+    kodeAsliTipe = typeof item.id;
+    kodeVal = String(item.id);
+  } else if (isCustomStringId) {
+    fieldKodeAsli = "_id";
+    kodeAsliTipe = "string";
+    kodeVal = item._id;
+  } else if (rawOid) {
+    fieldKodeAsli = "_id";
+    kodeAsliTipe = "oid";
+    kodeVal = `OID-${rawOid.slice(-6).toUpperCase()}`;
+  }
+
+  let fieldStokAsli = "stok";
+  if (item.stok !== undefined) fieldStokAsli = "stok";
+  else if (item.stock !== undefined) fieldStokAsli = "stock";
+  else if (item.qty !== undefined) fieldStokAsli = "qty";
+  else if (item.jumlah_stok !== undefined) fieldStokAsli = "jumlah_stok";
+
+  const namaProdukVal = item.nama_produk || item.nama_barang || item.nama_item || item.name;
+  const hargaRaw = item.harga ?? item.harga_satuan ?? item.harga_jual ?? item.price ?? 0;
+  const stokRaw = item.stok ?? item.stock ?? item.qty ?? item.jumlah_stok ?? 0;
+
+  let kategoriTerbaca = item.kategori || item.category;
+  if (!kategoriTerbaca && item.kategori_id) {
+    kategoriTerbaca = MAP_KATEGORI_APRIL[item.kategori_id]
+      ? `${MAP_KATEGORI_APRIL[item.kategori_id]} (${item.kategori_id})`
+      : item.kategori_id;
+  }
+  if (!kategoriTerbaca) kategoriTerbaca = toko.kategori_usaha;
+
+  let satuanTerbaca = item.satuan || item.unit || "pcs";
+  if (item.ukuran_kemasan) {
+    satuanTerbaca = `${satuanTerbaca} (${item.ukuran_kemasan})`;
+  }
+
+  return {
+    kode_produk: String(kodeVal || "").trim(),
+    kode_toko: toko.kode_toko,
+    kategori_kelompok: `${toko.asal_kelompok} - ${toko.kategori_usaha}`,
+    kategori_item: kategoriTerbaca,
+    satuan: satuanTerbaca,
+    asal_kelompok: toko.asal_kelompok,
+    sub_tim_integrator: toko.sub_tim,
+    nama_toko: item.nama_toko || item.asal_toko || toko.nama_toko,
+    tema_warna: toko.tema_warna || "emerald",
+    nama_produk: String(namaProdukVal || "").trim(),
+    harga: Number(String(hargaRaw).replace(/[^0-9.-]/g, "")) || 0,
+    stok: Number(stokRaw) || 0,
+    is_dijual: item.is_dijual !== undefined ? Boolean(item.is_dijual) : true,
+    penitip: item.penitip || null,
+    gambar_url: item.gambar_url || "",
+    sumber_db: toko.nama_database,
+    sumber_collection: namaCollectionAktual,
+    field_kode_asli: fieldKodeAsli,
+    kode_asli_tipe: kodeAsliTipe,
+    raw_oid: rawOid || "",
+    field_stok_asli: fieldStokAsli,
+    raw_asli: item
+  };
+}
+
+function buatFilterDokumenSumber(item) {
+  if (item.field_kode_asli === "_id") {
+    if (item.kode_asli_tipe === "oid" && item.raw_oid && ObjectId.isValid(item.raw_oid)) {
+      return { _id: new ObjectId(item.raw_oid) };
+    }
+    return { _id: item.kode_produk };
+  }
+  const nilaiKode =
+    item.kode_asli_tipe === "number" ? Number(item.kode_produk) : item.kode_produk;
+  return { [item.field_kode_asli || "sku"]: nilaiKode };
+}
+
+// Hapus database dummy db_k1_* dan db_k2_* jika masih ada (6 database asli tetap aman)
+async function hapusDatabaseDummyK1K2() {
+  const adminDb = client.db().admin();
+  const dbList = await adminDb.listDatabases();
+  const target = dbList.databases.filter(
+    (d) => d.name.startsWith("db_k1_") || d.name.startsWith("db_k2_")
+  );
+  for (const d of target) {
+    await client.db(d.name).dropDatabase();
+    console.log(`Database dummy ${d.name} dihapus.`);
   }
 }
 
-// Fungsi inti: menarik seluruh 16 database ke db_database_center (daftar_toko & katalog_terintegrasi)
+// Tarik seluruh data real dari 6 database toko ke db_database_center
 async function sinkronkanDatabaseCenter() {
   const dbCenter = client.db("db_database_center");
+  const daftarTokoDocs = [];
+  const semuaKatalog = [];
 
-  // 1. Perbarui koleksi daftar_toko (16 Toko Anggota)
-  const daftarTokoDocs = KONFIGURASI_16_TOKO.map((t) => ({
-    kode_toko: t.kode_toko,
-    nama_toko: t.nama_toko,
-    pemilik_anggota: t.pemilik_anggota,
-    asal_kelompok: t.asal_kelompok,
-    sub_tim_integrator: t.sub_tim,
-    kategori_usaha: t.kategori_usaha,
-    nama_database: t.nama_database,
-    nama_collection: t.nama_collection,
-    status_aktif: true
-  }));
+  for (const toko of KONFIGURASI_TOKO) {
+    const dbSumber = client.db(toko.nama_database);
+    const colAktual = await deteksiCollectionProduk(dbSumber, toko.kandidat_collection);
+    const items = await dbSumber.collection(colAktual).find().toArray();
+
+    daftarTokoDocs.push({
+      kode_toko: toko.kode_toko,
+      nama_toko: toko.nama_toko,
+      pemilik_anggota: toko.pemilik_anggota,
+      asal_kelompok: toko.asal_kelompok,
+      sub_tim_integrator: toko.sub_tim,
+      kategori_usaha: toko.kategori_usaha,
+      nama_database: toko.nama_database,
+      nama_collection: colAktual,
+      tema_warna: toko.tema_warna,
+      jumlah_item: items.length,
+      status_aktif: true
+    });
+
+    for (const item of items) {
+      const mapped = transformasiSchemaProduk(item, toko, colAktual);
+      if (mapped.kode_produk && mapped.nama_produk) {
+        semuaKatalog.push(mapped);
+      }
+    }
+  }
 
   await dbCenter.collection("daftar_toko").deleteMany({});
   await dbCenter.collection("daftar_toko").insertMany(daftarTokoDocs);
-
-  // 2. Tarik dan lakukan Schema Mapping dari 16 database anggota ke katalog_terintegrasi
-  const semuaKatalog = [];
-
-  for (const toko of KONFIGURASI_16_TOKO) {
-    const dbSumber = client.db(toko.nama_database);
-    const items = await dbSumber.collection(toko.nama_collection).find().toArray();
-
-    for (const item of items) {
-      semuaKatalog.push({
-        kode_produk: item.kode_barang || item.sku || item.id_produk,
-        kode_toko: toko.kode_toko,
-        kategori_kelompok: `${toko.asal_kelompok} - ${toko.kategori_usaha}`,
-        asal_kelompok: toko.asal_kelompok,
-        sub_tim_integrator: toko.sub_tim,
-        nama_toko: item.nama_toko || item.asal_toko || toko.nama_toko,
-        nama_produk: item.nama_produk || item.nama_item,
-        harga: Number(item.harga ?? item.harga_satuan ?? 0),
-        stok: Number(item.stok ?? item.qty ?? item.jumlah_stok ?? 0),
-        sumber_db: toko.nama_database,
-        sumber_collection: toko.nama_collection,
-        raw_asli: item
-      });
-    }
-  }
 
   await dbCenter.collection("katalog_terintegrasi").deleteMany({});
   if (semuaKatalog.length > 0) {
@@ -114,111 +288,287 @@ async function sinkronkanDatabaseCenter() {
   return { totalToko: daftarTokoDocs.length, totalProduk: semuaKatalog.length };
 }
 
-// Endpoint 1: Ambil katalog terintegrasi & daftar toko dari db_database_center
 app.get("/api/center-data", async (req, res) => {
   try {
     const dbCenter = client.db("db_database_center");
     const katalog = await dbCenter.collection("katalog_terintegrasi").find().toArray();
     const toko = await dbCenter.collection("daftar_toko").find().toArray();
     const transaksi = await dbCenter.collection("transaksi_pusat").find().sort({ _id: -1 }).toArray();
-    res.json({ sukses: true, katalog, toko, transaksi });
+
+    // MongoDB Native Aggregation ($group per Toko & Database Sumber)
+    const agregasiToko = await dbCenter
+      .collection("katalog_terintegrasi")
+      .aggregate([
+        {
+          $group: {
+            _id: {
+              nama_toko: "$nama_toko",
+              sumber_db: "$sumber_db",
+              sub_tim: "$sub_tim_integrator"
+            },
+            jumlah_produk: { $sum: 1 },
+            total_stok: { $sum: { $max: ["$stok", 0] } },
+            rata_harga: { $avg: "$harga" },
+            nilai_aset: {
+              $sum: {
+                $multiply: ["$harga", { $max: ["$stok", 0] }]
+              }
+            }
+          }
+        },
+        { $sort: { "_id.nama_toko": 1 } }
+      ])
+      .toArray();
+
+    const dbAktifList = ["db_database_center", ...KONFIGURASI_TOKO.map((t) => t.nama_database)];
+    const infoServer = {
+      uri: MONGO_URI,
+      total_db_aktif: dbAktifList.length,
+      daftar_db: dbAktifList
+    };
+
+    res.json({
+      sukses: true,
+      katalog,
+      toko,
+      transaksi,
+      agregasiToko,
+      infoServer
+    });
   } catch (err) {
     res.status(500).json({ sukses: false, pesan: err.message });
   }
 });
 
-// Endpoint 2: Sinkronkan ulang ke-16 database anggota ke db_database_center
 app.post("/api/integrasi", async (req, res) => {
   try {
     const hasil = await sinkronkanDatabaseCenter();
     res.json({
       sukses: true,
-      pesan: `Sinkronisasi selesai: ${hasil.totalToko} toko & ${hasil.totalProduk} produk masuk ke db_database_center.`
+      pesan: `Sinkronisasi selesai: ${hasil.totalToko} toko & ${hasil.totalProduk} produk asli masuk ke db_database_center.`
     });
   } catch (err) {
     res.status(500).json({ sukses: false, pesan: err.message });
   }
 });
 
-// Endpoint 3: Generate ulang 16 database simulasi anggota
 app.post("/api/seed-16-db", async (req, res) => {
   try {
-    await seed16DatabaseAnggota();
+    await hapusDatabaseDummyK1K2();
     const hasil = await sinkronkanDatabaseCenter();
     res.json({
       sukses: true,
-      pesan: `16 database anggota (db_k1_* & db_k2_*) berhasil dibuat ulang (${hasil.totalProduk} produk).`
+      pesan: `Sinkronisasi ulang berhasil: ${hasil.totalProduk} produk dari ${hasil.totalToko} database toko terintegrasi.`
     });
   } catch (err) {
     res.status(500).json({ sukses: false, pesan: err.message });
   }
 });
 
-// Endpoint 4: Tambah produk baru ke salah satu database anggota & sinkronkan ke center
 app.post("/api/produk", async (req, res) => {
   try {
-    const { nama_database, kode, nama_produk, harga, stok } = req.body;
-    const toko = KONFIGURASI_16_TOKO.find((t) => t.nama_database === nama_database);
+    const { nama_database, kode, nama_produk, kategori, satuan, harga, stok, gambar_url } = req.body;
+    const toko = KONFIGURASI_TOKO.find((t) => t.nama_database === nama_database);
     if (!toko) return res.status(400).json({ sukses: false, pesan: "Database toko tidak ditemukan." });
 
     const dbAnggota = client.db(toko.nama_database);
-    if (toko.asal_kelompok === "Kelompok 1") {
-      await dbAnggota.collection(toko.nama_collection).insertOne({
-        kode_barang: kode,
-        nama_toko: toko.nama_toko,
-        nama_produk,
-        harga: Number(harga),
-        stok: Number(stok)
+    const colAktual = await deteksiCollectionProduk(dbAnggota, toko.kandidat_collection);
+    const katFinal = (kategori || "Sembako").trim();
+    const satFinal = (satuan || "pcs").trim();
+
+    if (toko.nama_database === "db_serbaserbi") {
+      await dbAnggota.collection(colAktual).insertOne({
+        nama_produk: nama_produk.trim(),
+        kategori: katFinal,
+        jenis_kepemilikan: "milik_toko",
+        penitip: null,
+        harga_jual: Number(harga),
+        hpp: Math.round(Number(harga) * 0.75),
+        stok: Number(stok),
+        satuan: satFinal.toLowerCase(),
+        is_dijual: true,
+        status_persetujuan: "approved",
+        updated_at: new Date(),
+        ...(gambar_url ? { gambar_url: gambar_url.trim() } : {})
       });
-    } else {
-      await dbAnggota.collection(toko.nama_collection).insertOne({
-        sku: kode,
-        asal_toko: toko.nama_toko,
-        nama_item: nama_produk,
-        harga_satuan: Number(harga),
-        stok: Number(stok)
+    } else if (toko.nama_database === "db_sembako_teung" || toko.nama_database === "db_toko_sembako_makyun") {
+      const idAngka = Number(String(kode).replace(/\D/g, "")) || Date.now();
+      await dbAnggota.collection(colAktual).insertOne({
+        id: idAngka,
+        name: nama_produk.trim(),
+        category: katFinal,
+        price: Number(harga),
+        stock: Number(stok),
+        unit: satFinal,
+        ...(gambar_url ? { gambar_url: gambar_url.trim() } : {})
+      });
+    } else if (toko.nama_database === "db_lumora_mart") {
+      await dbAnggota.collection(colAktual).insertOne({
+        id_produk: kode.trim(),
+        nama_produk: nama_produk.trim(),
+        kategori: katFinal,
+        harga: Number(harga),
+        stok: Number(stok),
+        satuan: satFinal,
+        ...(gambar_url ? { gambar_url: gambar_url.trim() } : {})
+      });
+    } else if (toko.nama_database === "db_april_mart") {
+      await dbAnggota.collection(colAktual).insertOne({
+        _id: kode.trim() || `PRD-K2-${Date.now().toString().slice(-3)}`,
+        store_id: "APRIL-MART-K2",
+        nama_produk: nama_produk.trim(),
+        kategori_id: katFinal.startsWith("KAT-") ? katFinal : "KAT-01",
+        satuan: satFinal,
+        harga: Number(harga),
+        stok: Number(stok),
+        ...(gambar_url ? { gambar_url: gambar_url.trim() } : {})
+      });
+    } else if (toko.nama_database === "db_sinaloa") {
+      await dbAnggota.collection(colAktual).insertOne({
+        nama_barang: nama_produk.trim(),
+        kategori: katFinal,
+        id_toko: "SNL",
+        satuan: satFinal.toLowerCase(),
+        ukuran_kemasan: "-",
+        harga: Number(harga),
+        stok: Number(stok),
+        ...(gambar_url ? { gambar_url: gambar_url.trim() } : {})
       });
     }
 
     await sinkronkanDatabaseCenter();
-    res.json({ sukses: true, pesan: `Produk masuk ke ${toko.nama_database} & tersinkron ke db_database_center!` });
+    res.json({ sukses: true, pesan: `Produk masuk ke ${toko.nama_toko} (${toko.nama_database}.${colAktual}) & tersinkron ke pusat!` });
   } catch (err) {
     res.status(500).json({ sukses: false, pesan: err.message });
   }
 });
 
-// Endpoint 5: Checkout keranjang (Two-Way Sync: potong stok di db_database_center & DB anggota asal)
-app.post("/api/checkout", async (req, res) => {
+app.post("/api/import-member-json", async (req, res) => {
   try {
-    const { items, metode_pembayaran } = req.body;
+    const { nama_database, mode_replace, dokumen_json } = req.body;
+    const toko = KONFIGURASI_TOKO.find((t) => t.nama_database === nama_database);
+    if (!toko) return res.status(400).json({ sukses: false, pesan: "Database toko tujuan tidak valid." });
+
+    const listDokumen = Array.isArray(dokumen_json) ? dokumen_json : [dokumen_json];
+    if (listDokumen.length === 0) {
+      return res.status(400).json({ sukses: false, pesan: "Data JSON kosong." });
+    }
+
+    const dbAnggota = client.db(toko.nama_database);
+    const colAktual = await deteksiCollectionProduk(dbAnggota, toko.kandidat_collection);
+
+    const dokumenValid = [];
+    for (const doc of listDokumen) {
+      const mapped = transformasiSchemaProduk(doc, toko, colAktual);
+      if (!mapped.nama_produk || isNaN(mapped.harga) || mapped.harga < 0) {
+        return res.status(400).json({
+          sukses: false,
+          pesan: `Kontrak Data gagal: pastikan setiap item memiliki nama produk dan harga numerik.`
+        });
+      }
+      dokumenValid.push(normalisasiDokumenCompass(doc));
+    }
+
+    const col = dbAnggota.collection(colAktual);
+    if (mode_replace) {
+      await col.deleteMany({});
+    }
+    await col.insertMany(dokumenValid);
+
+    const hasilSync = await sinkronkanDatabaseCenter();
+    res.json({
+      sukses: true,
+      pesan: `${dokumenValid.length} dokumen diimpor ke ${toko.nama_toko} (${toko.nama_database}.${colAktual}) & tersinkron (${hasilSync.totalProduk} total produk).`
+    });
+  } catch (err) {
+    res.status(500).json({ sukses: false, pesan: err.message });
+  }
+});
+
+app.post("/api/restock", async (req, res) => {
+  try {
+    const { kode_produk, sumber_db, jumlah } = req.body;
+    const tambah = Number(jumlah) || 10;
     const dbCenter = client.db("db_database_center");
     const colKatalog = dbCenter.collection("katalog_terintegrasi");
 
-    let totalBelanja = 0;
+    const item = await colKatalog.findOne({ kode_produk, sumber_db });
+    if (!item) return res.status(404).json({ sukses: false, pesan: "Produk tidak ditemukan." });
+
+    await colKatalog.updateOne({ kode_produk, sumber_db }, { $inc: { stok: tambah } });
+
+    const dbSumber = client.db(item.sumber_db);
+    const filterSumber = buatFilterDokumenSumber(item);
+    const fieldStok = item.field_stok_asli || "stok";
+
+    await dbSumber.collection(item.sumber_collection).updateOne(
+      filterSumber,
+      { $inc: { [fieldStok]: tambah } }
+    );
+
+    res.json({ sukses: true, pesan: `Stok ${item.nama_produk} (+${tambah}) diperbarui di Pusat & ${item.nama_toko}.` });
+  } catch (err) {
+    res.status(500).json({ sukses: false, pesan: err.message });
+  }
+});
+
+app.post("/api/checkout", async (req, res) => {
+  try {
+    const { items, metode_pembayaran } = req.body;
+    if (!Array.isArray(items) || items.length === 0) {
+      return res.status(400).json({ sukses: false, pesan: "Keranjang belanja kosong." });
+    }
+
+    const dbCenter = client.db("db_database_center");
+    const colKatalog = dbCenter.collection("katalog_terintegrasi");
+
     for (const item of items) {
+      const dbItem = await colKatalog.findOne({ kode_produk: item.kode_produk, sumber_db: item.sumber_db });
+      if (!dbItem || dbItem.stok < item.qty) {
+        return res.status(400).json({
+          sukses: false,
+          pesan: `Stok "${item.nama_produk}" tidak mencukupi (tersisa ${dbItem ? dbItem.stok : 0}).`
+        });
+      }
+    }
+
+    let totalBelanja = 0;
+    const writebackLog = [];
+
+    for (const item of items) {
+      const dbItem = await colKatalog.findOne({ kode_produk: item.kode_produk, sumber_db: item.sumber_db });
       totalBelanja += item.harga * item.qty;
 
-      // 1. Potong stok di db_database_center.katalog_terintegrasi
       await colKatalog.updateOne(
         { kode_produk: item.kode_produk, sumber_db: item.sumber_db },
         { $inc: { stok: -item.qty } }
       );
 
-      // 2. Write-back: potong stok di database anggota asal (db_k1_* atau db_k2_*)
-      const dbSumber = client.db(item.sumber_db);
-      const fieldKode = item.asal_kelompok === "Kelompok 1" ? "kode_barang" : "sku";
-      await dbSumber.collection(item.sumber_collection).updateOne(
-        { [fieldKode]: item.kode_produk },
-        { $inc: { stok: -item.qty } }
+      const dbSumber = client.db(dbItem.sumber_db);
+      const filterSumber = buatFilterDokumenSumber(dbItem);
+      const fieldStok = dbItem.field_stok_asli || "stok";
+
+      await dbSumber.collection(dbItem.sumber_collection).updateOne(
+        filterSumber,
+        { $inc: { [fieldStok]: -item.qty } }
       );
+
+      writebackLog.push({
+        sumber_db: dbItem.sumber_db,
+        nama_toko: dbItem.nama_toko,
+        collection: dbItem.sumber_collection,
+        filter: filterSumber,
+        operasi: `{ $inc: { ${fieldStok}: -${item.qty} } }`
+      });
     }
 
     const buktiTransaksi = {
       kode_transaksi: "TRX-" + Date.now(),
       tanggal: new Date().toISOString(),
-      metode_pembayaran: metode_pembayaran || "QRIS / Transfer",
+      metode_pembayaran: metode_pembayaran || "QRIS Instan",
       total_pembayaran: totalBelanja,
-      detail_item: items
+      detail_item: items,
+      writeback_log: writebackLog
     };
 
     await dbCenter.collection("transaksi_pusat").insertOne(buktiTransaksi);
@@ -234,16 +584,12 @@ async function startServer() {
     await client.connect();
     console.log("Terhubung ke MongoDB Lokal (127.0.0.1:27017)");
 
-    const dbCenter = client.db("db_database_center");
-    const count = await dbCenter.collection("katalog_terintegrasi").countDocuments();
-    if (count === 0) {
-      console.log("Menginisialisasi 16 database anggota & db_database_center...");
-      await seed16DatabaseAnggota();
-      await sinkronkanDatabaseCenter();
-    }
+    await hapusDatabaseDummyK1K2();
+    const hasil = await sinkronkanDatabaseCenter();
+    console.log(`Tersinkron: ${hasil.totalToko} toko asli (${hasil.totalProduk} produk) ke db_database_center.`);
 
     app.listen(PORT, () => {
-      console.log(`Server PusatMart (Database Center) berjalan di http://localhost:${PORT}`);
+      console.log(`Server PusatMart berjalan di http://localhost:${PORT}`);
     });
   } catch (err) {
     console.error("Gagal terhubung ke MongoDB:", err.message);

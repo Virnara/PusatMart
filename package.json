@@ -1,13 +1,13 @@
 {
   "name": "pusatmart-integrasi",
-  "version": "1.0.0",
-  "description": "Marketplace Integrasi Lintas Database MongoDB",
+  "version": "2.0.0",
+  "description": "Database Center & Marketplace Sembako Multi-Toko (6 DB Anggota + 1 Pusat)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
   "dependencies": {
-    "express": "^4.21.1",
-    "mongodb": "^6.10.0"
+    "express": "^4.19.2",
+    "mongodb": "^6.8.0"
   }
 }

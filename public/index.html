@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PusatMart — Belanja Lengkap dari 16 Official Store</title>
+  <title>PusatMart — Database Center & Marketplace Sembako 6 Toko</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,44 +11,28 @@
   <style>
     * { font-family: 'Plus Jakarta Sans', sans-serif; }
 
-    /* Custom Animations */
     @keyframes fadeSlideUp {
-      0% { opacity: 0; transform: translateY(22px) scale(0.98); }
+      0% { opacity: 0; transform: translateY(18px) scale(0.985); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-10px) rotate(1.5deg); }
-    }
-
-    @keyframes floatReverse {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(8px) rotate(-1.5deg); }
-    }
-
     @keyframes pulseGlow {
       0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
       50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
     }
-
     @keyframes cartPop {
       0% { transform: scale(1); }
-      35% { transform: scale(1.25) rotate(-6deg); }
-      70% { transform: scale(0.92) rotate(4deg); }
+      35% { transform: scale(1.22) rotate(-5deg); }
+      70% { transform: scale(0.94) rotate(3deg); }
       100% { transform: scale(1) rotate(0deg); }
     }
-
     @keyframes shimmerSweep {
       0% { transform: translateX(-100%); }
       100% { transform: translateX(200%); }
     }
-
     @keyframes modalScaleIn {
-      0% { opacity: 0; transform: scale(0.92) translateY(12px); }
+      0% { opacity: 0; transform: scale(0.94) translateY(10px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
-
     @keyframes drawerSlideIn {
       0% { transform: translateX(100%); }
       100% { transform: translateX(0); }
@@ -56,25 +40,24 @@
 
     .animate-card {
       opacity: 0;
-      animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-
-    .animate-float { animation: floatSlow 5s ease-in-out infinite; }
-    .animate-float-rev { animation: floatReverse 6s ease-in-out infinite; }
     .animate-pulse-glow { animation: pulseGlow 2.4s infinite; }
     .animate-cart-pop { animation: cartPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
-    .animate-modal { animation: modalScaleIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-    .animate-drawer { animation: drawerSlideIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-modal { animation: modalScaleIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-drawer { animation: drawerSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
     .shimmer-bar::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
-      animation: shimmerSweep 3.5s infinite;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.16), transparent);
+      animation: shimmerSweep 4.2s infinite;
     }
 
-    /* Smooth Scrollbar */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #f1f5f9; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
@@ -83,82 +66,89 @@
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-500 selection:text-white">
 
-  <!-- Top Promo Strip -->
+  <!-- Top Database Center Status Strip -->
   <div class="bg-emerald-950 text-emerald-100 text-[11px] py-1.5 px-4">
-    <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
-        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>Gratis Ongkir se-Indonesia • Belanja Multi-Toko dalam 1 Checkout</span>
+        <span id="statusDot" class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span id="liveStatusText" class="font-medium">MongoDB Connected (127.0.0.1:27017) • Two-Way Sync Aktif</span>
       </div>
-      <div class="hidden sm:flex items-center gap-4 text-emerald-300 font-medium">
-        <span>16 Official Store Terverifikasi</span>
-        <span>•</span>
-        <span id="liveStatusText">Terhubung ke Pusat Data</span>
+      <div class="flex items-center gap-3 text-emerald-300 font-medium">
+        <span>Kelompok 2 • Sub-Tim 3B</span>
+        <span class="hidden sm:inline">•</span>
+        <span class="hidden sm:inline" id="dbActiveCount">7 Database Aktif (6 Toko + 1 Pusat)</span>
       </div>
     </div>
   </div>
 
-  <!-- Glassmorphic Sticky Navbar -->
-  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm transition-all">
+  <!-- Sticky Glassmorphic Navbar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs transition-all">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <!-- Brand -->
       <a href="#" onclick="resetFilter(); return false;" class="flex items-center gap-3 group">
         <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white font-extrabold flex items-center justify-center text-lg shadow-md shadow-emerald-600/20 group-hover:scale-105 transition-transform">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
           </svg>
         </div>
         <div>
           <div class="flex items-center gap-1.5">
             <span class="font-extrabold text-xl tracking-tight text-slate-900">Pusat<span class="text-emerald-600">Mart</span></span>
-            <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">Mall</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">DB Center</span>
           </div>
-          <p class="text-[11px] text-slate-500 leading-none mt-0.5">Fashion & Home Living</p>
+          <p class="text-[11px] text-slate-500 leading-none mt-0.5">Integrasi 6 Toko Sembako &amp; Minimarket</p>
         </div>
       </a>
 
       <!-- Search Bar -->
-      <div class="flex-1 max-w-lg order-3 md:order-2 w-full md:w-auto">
+      <div class="flex-1 max-w-md order-3 lg:order-2 w-full lg:w-auto">
         <div class="relative group">
           <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 group-focus-within:text-emerald-600 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
           </svg>
-          <input id="searchInput" type="text" placeholder="Cari blazer, hoodie, wajan, lampu meja, atau nama toko..."
-            oninput="renderProduk()"
-            class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-100/90 border border-slate-200/80 rounded-2xl focus:outline-none focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all" />
+          <input id="searchInput" type="text" placeholder="Cari beras, minyak, bumbu, nama toko, atau database..."
+            oninput="resetLimitDanRender()"
+            class="w-full pl-10 pr-4 py-2 text-xs sm:text-sm bg-slate-100/90 border border-slate-200/80 rounded-2xl focus:outline-none focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all" />
         </div>
       </div>
 
       <!-- Action Buttons -->
-      <div class="flex items-center gap-2 order-2 md:order-3">
-        <button onclick="bukaModal('modalDaftarToko')" title="Daftar 16 Toko"
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 order-2 lg:order-3">
+        <button onclick="bukaMonitorDB()" title="Monitor MongoDB Aggregation & Import JSON Anggota"
+          class="flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-emerald-900 bg-emerald-100 hover:bg-emerald-200/80 border border-emerald-200 rounded-xl transition-all">
+          <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+          <span>Monitor DB</span>
+        </button>
+
+        <button onclick="bukaModal('modalDaftarToko')" title="Direktori 6 Database Toko Anggota"
           class="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 rounded-xl transition-all">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9-4 9 4M4 10h16v10H4V10z" />
           </svg>
-          <span class="hidden sm:inline">Toko</span>
-          <span id="statTokoBadge" class="bg-white text-slate-700 px-1.5 py-0.2 rounded-md text-[10px] font-bold shadow-xs">16</span>
+          <span class="hidden sm:inline" id="navTokoCount">6 Toko</span>
         </button>
 
-        <button onclick="bukaModal('modalTransaksi')" title="Riwayat Pesanan"
+        <button onclick="bukaModal('modalTransaksi')" title="Riwayat Transaksi & Log Write-Back"
           class="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 rounded-xl transition-all">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
           </svg>
-          <span class="hidden sm:inline">Pesanan</span>
+          <span class="hidden md:inline">Transaksi</span>
           <span id="statTrx" class="bg-white text-slate-700 px-1.5 py-0.2 rounded-md text-[10px] font-bold">0</span>
         </button>
 
-        <button onclick="jalankanSinkronisasi(this)" title="Segarkan Katalog dari Semua Toko"
+        <button onclick="jalankanSinkronisasi()" title="Tarik & Petakan Ulang dari 6 Database Anggota"
           class="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 rounded-xl transition-all">
           <svg id="iconSync" class="w-4 h-4 transition-transform duration-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
-          <span class="hidden lg:inline">Sync</span>
+          <span class="hidden xl:inline">Sync</span>
         </button>
 
-        <button onclick="bukaModalTambah()" title="Tambah Produk Baru"
-          class="flex items-center gap-1 px-3 py-2 text-xs font-semibold text-slate-800 bg-amber-300 hover:bg-amber-400 rounded-xl shadow-xs transition-all active:scale-95">
+        <button onclick="bukaModalTambah()" title="Tambah Produk Baru ke DB Anggota"
+          class="flex items-center gap-1 px-3 py-2 text-xs font-bold text-slate-900 bg-amber-300 hover:bg-amber-400 rounded-xl shadow-xs transition-all active:scale-95">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
           </svg>
@@ -166,7 +156,7 @@
         </button>
 
         <button id="btnKeranjangNav" onclick="bukaKeranjang()"
-          class="relative flex items-center gap-2 px-4 py-2 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-md shadow-emerald-600/20 transition-all active:scale-95">
+          class="relative flex items-center gap-2 px-3.5 py-2 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-md shadow-emerald-600/20 transition-all active:scale-95">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
           </svg>
@@ -180,144 +170,180 @@
   <!-- Main Content -->
   <main class="max-w-7xl mx-auto px-4 py-6 space-y-8">
 
-    <!-- Visual Hero Banner with Floating Product Cards -->
-    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-700 text-white p-6 md:p-10 shadow-xl shadow-emerald-950/10 shimmer-bar">
-      <!-- Decorative Ambient Circles -->
+    <!-- Hero Banner -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-800 text-white p-6 md:p-9 shadow-xl shadow-emerald-950/15 shimmer-bar">
       <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-emerald-400/20 blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-24 left-1/3 w-72 h-72 rounded-full bg-teal-300/15 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 left-1/3 w-72 h-72 rounded-full bg-amber-300/10 blur-3xl pointer-events-none"></div>
 
       <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <!-- Left Copy -->
-        <div class="lg:col-span-7 space-y-4">
-          <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/20 px-3.5 py-1.5 rounded-full text-xs font-semibold text-emerald-100">
+        <div class="lg:col-span-6 space-y-4">
+          <div class="inline-flex items-center gap-2 bg-white/12 backdrop-blur-md border border-white/20 px-3.5 py-1.5 rounded-full text-xs font-semibold text-emerald-100">
             <span class="w-2 h-2 rounded-full bg-amber-300 animate-ping"></span>
-            Koleksi Terkurasi dari 16 Official Store
+            Integrasi 6 Database MongoDB • Kelompok 2 (Sub-Tim 3B)
           </div>
 
-          <h1 class="text-3xl md:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.15]">
-            Gaya Fashion Terkini &amp; Perlengkapan Rumah Tangga
+          <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight leading-[1.16]">
+            Konsolidasi Real-Time 6 Toko Sembako &amp; Minimarket
           </h1>
 
-          <p class="text-sm md:text-base text-emerald-100/90 max-w-xl leading-relaxed">
-            Temukan ribuan pilihan outfit harian hingga kebutuhan dapur estetik dari berbagai toko terpercaya dalam satu pengalaman belanja yang cepat dan praktis.
+          <p class="text-sm text-emerald-100/90 max-w-2xl leading-relaxed">
+            Menyatukan <strong class="text-white">Serba Serbi</strong>, <strong class="text-white">Toko Sembako Teung</strong>, <strong class="text-white">Lumora Mart</strong>, <strong class="text-white">Toko Sembako Makyun</strong>, <strong class="text-white">April Mart</strong>, dan <strong class="text-white">Sinaloa</strong> ke dalam <code class="bg-white/15 px-1.5 py-0.5 rounded text-xs text-amber-200">db_database_center</code> dengan Schema Mapping otomatis &amp; sinkronisasi stok dua arah.
           </p>
 
-          <div class="flex flex-wrap items-center gap-3 pt-2">
+          <div class="flex flex-wrap items-center gap-3 pt-1">
             <a href="#katalogSection"
-              class="px-6 py-3 bg-amber-300 hover:bg-amber-400 text-slate-950 font-bold text-sm rounded-2xl shadow-lg shadow-amber-400/20 transition-all hover:-translate-y-0.5 active:translate-y-0">
-              Mulai Belanja Sekarang
+              class="px-5 py-2.5 bg-amber-300 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm rounded-2xl shadow-lg shadow-amber-400/20 transition-all hover:-translate-y-0.5">
+              Jelajahi Katalog Terpadu
             </a>
-            <button onclick="bukaModal('modalDaftarToko')"
-              class="px-5 py-3 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white font-semibold text-sm rounded-2xl transition-all">
-              Jelajahi 16 Toko
+            <button onclick="bukaMonitorDB()"
+              class="px-5 py-2.5 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white font-semibold text-xs sm:text-sm rounded-2xl transition-all">
+              Lihat Agregasi &amp; Import JSON
             </button>
           </div>
 
-          <!-- Compact Live Stats -->
+          <!-- Live Stats -->
           <div class="grid grid-cols-3 gap-4 pt-4 max-w-md border-t border-white/15">
             <div>
-              <div class="text-2xl font-extrabold text-white" id="statToko">16</div>
-              <div class="text-xs text-emerald-200">Official Store</div>
+              <div class="text-2xl font-extrabold text-white" id="statToko">6</div>
+              <div class="text-xs text-emerald-200">Database Toko</div>
             </div>
             <div>
               <div class="text-2xl font-extrabold text-amber-300" id="statProduk">0</div>
-              <div class="text-xs text-emerald-200">Produk Pilihan</div>
+              <div class="text-xs text-emerald-200">Item Terintegrasi</div>
             </div>
             <div>
               <div class="text-2xl font-extrabold text-white" id="statStok">0</div>
-              <div class="text-xs text-emerald-200">Unit Siap Kirim</div>
+              <div class="text-xs text-emerald-200">Total Unit Stok</div>
             </div>
           </div>
         </div>
 
-        <!-- Right Floating Visual Showcase -->
-        <div class="lg:col-span-5 hidden sm:grid grid-cols-2 gap-4 items-center">
-          <div class="bg-white/12 backdrop-blur-md border border-white/20 p-3 rounded-2xl shadow-xl animate-float">
-            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=500&q=80"
-                 alt="Koleksi Fashion"
-                 class="w-full h-36 object-cover rounded-xl mb-2.5" />
-            <div class="flex items-center justify-between">
-              <div>
-                <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">Fashion Store</span>
-                <p class="text-xs font-bold text-white truncate">Outerwear &amp; Casual</p>
-              </div>
-              <span class="bg-emerald-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-lg">8 Toko</span>
+        <!-- Right Visual Showcase: 3x2 Bento Grid of the 6 Real Stores -->
+        <div class="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <button onclick="pilihTokoCepat('db_serbaserbi')" class="group text-left bg-white/10 hover:bg-white/18 backdrop-blur-md border border-white/20 p-2 rounded-2xl transition-all hover:-translate-y-0.5">
+            <div class="relative h-20 rounded-xl overflow-hidden mb-1.5">
+              <img src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=400&q=80" alt="Serba Serbi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-1.5 right-1.5 bg-emerald-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md shadow-xs">Anisa</span>
             </div>
-          </div>
+            <p class="text-xs font-extrabold text-white truncate">Serba Serbi</p>
+            <p class="text-[9px] font-mono text-emerald-200 truncate">db_serbaserbi</p>
+          </button>
 
-          <div class="bg-white/12 backdrop-blur-md border border-white/20 p-3 rounded-2xl shadow-xl animate-float-rev mt-6">
-            <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=500&q=80"
-                 alt="Alat Rumah Tangga"
-                 class="w-full h-36 object-cover rounded-xl mb-2.5" />
-            <div class="flex items-center justify-between">
-              <div>
-                <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">Home Living</span>
-                <p class="text-xs font-bold text-white truncate">Dapur &amp; Dekorasi</p>
-              </div>
-              <span class="bg-teal-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-lg">8 Toko</span>
+          <button onclick="pilihTokoCepat('db_sembako_teung')" class="group text-left bg-white/10 hover:bg-white/18 backdrop-blur-md border border-white/20 p-2 rounded-2xl transition-all hover:-translate-y-0.5">
+            <div class="relative h-20 rounded-xl overflow-hidden mb-1.5">
+              <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=400&q=80" alt="Toko Sembako Teung" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-1.5 right-1.5 bg-amber-500 text-slate-950 text-[9px] font-bold px-1.5 py-0.5 rounded-md shadow-xs">Abrar</span>
             </div>
-          </div>
+            <p class="text-xs font-extrabold text-white truncate">Toko Sembako Teung</p>
+            <p class="text-[9px] font-mono text-amber-200 truncate">db_sembako_teung</p>
+          </button>
+
+          <button onclick="pilihTokoCepat('db_lumora_mart')" class="group text-left bg-white/10 hover:bg-white/18 backdrop-blur-md border border-white/20 p-2 rounded-2xl transition-all hover:-translate-y-0.5">
+            <div class="relative h-20 rounded-xl overflow-hidden mb-1.5">
+              <img src="https://images.unsplash.com/photo-1588964895597-cfccd6e2dbf9?auto=format&fit=crop&w=400&q=80" alt="Lumora Mart" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-1.5 right-1.5 bg-sky-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md shadow-xs">Azza</span>
+            </div>
+            <p class="text-xs font-extrabold text-white truncate">Lumora Mart</p>
+            <p class="text-[9px] font-mono text-sky-200 truncate">db_lumora_mart</p>
+          </button>
+
+          <button onclick="pilihTokoCepat('db_toko_sembako_makyun')" class="group text-left bg-white/10 hover:bg-white/18 backdrop-blur-md border border-white/20 p-2 rounded-2xl transition-all hover:-translate-y-0.5">
+            <div class="relative h-20 rounded-xl overflow-hidden mb-1.5">
+              <img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=400&q=80" alt="Toko Sembako Makyun" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-1.5 right-1.5 bg-violet-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md shadow-xs">Ridwan</span>
+            </div>
+            <p class="text-xs font-extrabold text-white truncate">Toko Sembako Makyun</p>
+            <p class="text-[9px] font-mono text-violet-200 truncate">db_toko_sembako_makyun</p>
+          </button>
+
+          <button onclick="pilihTokoCepat('db_april_mart')" class="group text-left bg-white/10 hover:bg-white/18 backdrop-blur-md border border-white/20 p-2 rounded-2xl transition-all hover:-translate-y-0.5">
+            <div class="relative h-20 rounded-xl overflow-hidden mb-1.5">
+              <img src="https://images.unsplash.com/photo-1534723452862-4c874018d66d?auto=format&fit=crop&w=400&q=80" alt="April Mart" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-1.5 right-1.5 bg-rose-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md shadow-xs">April</span>
+            </div>
+            <p class="text-xs font-extrabold text-white truncate">April Mart</p>
+            <p class="text-[9px] font-mono text-rose-200 truncate">db_april_mart</p>
+          </button>
+
+          <button onclick="pilihTokoCepat('db_sinaloa')" class="group text-left bg-white/10 hover:bg-white/18 backdrop-blur-md border border-white/20 p-2 rounded-2xl transition-all hover:-translate-y-0.5">
+            <div class="relative h-20 rounded-xl overflow-hidden mb-1.5">
+              <img src="https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?auto=format&fit=crop&w=400&q=80" alt="Sinaloa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-1.5 right-1.5 bg-cyan-400 text-slate-950 text-[9px] font-bold px-1.5 py-0.5 rounded-md shadow-xs">Farid</span>
+            </div>
+            <p class="text-xs font-extrabold text-white truncate">Sinaloa</p>
+            <p class="text-[9px] font-mono text-cyan-200 truncate">db_sinaloa</p>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- Visual Category Cards -->
-    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <button onclick="setFilter('Semua')" id="catCard-Semua"
-        class="cat-card group relative overflow-hidden rounded-2xl p-4 text-left border-2 border-emerald-600 bg-white shadow-sm hover:shadow-md transition-all flex items-center gap-4">
-        <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=200&q=80"
-             alt="Semua Kategori" class="w-16 h-16 rounded-xl object-cover group-hover:scale-110 transition-transform duration-300" />
+    <!-- 6 Store Visual Showcase Cards -->
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span class="text-[11px] font-bold text-emerald-600 uppercase tracking-wider">Katalog Lengkap</span>
-          <h3 class="font-bold text-slate-900 text-base">Semua Produk</h3>
-          <p class="text-xs text-slate-500">Gabungan 16 toko pilihan</p>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">6 Toko Anggota Terintegrasi</h2>
+          <p class="text-xs text-slate-500">Klik kartu toko untuk memfilter produk milik database tersebut</p>
         </div>
-      </button>
-
-      <button onclick="setFilter('Kelompok 1')" id="catCard-Kelompok 1"
-        class="cat-card group relative overflow-hidden rounded-2xl p-4 text-left border-2 border-transparent bg-white shadow-sm hover:shadow-md transition-all flex items-center gap-4">
-        <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=200&q=80"
-             alt="Fashion" class="w-16 h-16 rounded-xl object-cover group-hover:scale-110 transition-transform duration-300" />
-        <div>
-          <span class="text-[11px] font-bold text-indigo-600 uppercase tracking-wider">8 Official Store</span>
-          <h3 class="font-bold text-slate-900 text-base">Fashion &amp; Pakaian</h3>
-          <p class="text-xs text-slate-500">Kemeja, hoodie, blazer, hijab</p>
-        </div>
-      </button>
-
-      <button onclick="setFilter('Kelompok 2')" id="catCard-Kelompok 2"
-        class="cat-card group relative overflow-hidden rounded-2xl p-4 text-left border-2 border-transparent bg-white shadow-sm hover:shadow-md transition-all flex items-center gap-4">
-        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=200&q=80"
-             alt="Alat Rumah Tangga" class="w-16 h-16 rounded-xl object-cover group-hover:scale-110 transition-transform duration-300" />
-        <div>
-          <span class="text-[11px] font-bold text-amber-600 uppercase tracking-wider">8 Official Store</span>
-          <h3 class="font-bold text-slate-900 text-base">Alat Rumah Tangga</h3>
-          <p class="text-xs text-slate-500">Peralatan dapur, lampu, storage</p>
-        </div>
-      </button>
+        <button onclick="pilihTokoCepat('ALL')" id="btnSemuaTokoPill"
+          class="text-xs font-bold px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white shadow-xs transition-all">
+          Tampilkan Semua Toko
+        </button>
+      </div>
+      <div id="storeShowcaseGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- Catalog Header & Filter Bar -->
+    <!-- Visual Category Filter Pills -->
+    <section class="space-y-2.5">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Filter Kategori Sembako &amp; Produk</span>
+        <span id="hasilFilterCounter" class="text-xs font-semibold text-emerald-700"></span>
+      </div>
+      <div id="categoryStrip" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
+    </section>
+
+    <!-- Catalog Header & Grid -->
     <section id="katalogSection" class="space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
         <div>
-          <h2 class="text-xl font-extrabold text-slate-900">Rekomendasi Pilihan Untukmu</h2>
-          <p class="text-xs text-slate-500">Menampilkan produk terbaik dengan pembaruan stok secara real-time</p>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Etalase Katalog Terintegrasi</h2>
+          <p class="text-xs text-slate-500">Klik <span class="font-semibold text-slate-700">"JSON"</span> pada kartu produk untuk membandingkan struktur asli vs standar pusat</p>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="storeFilterSelect" onchange="sinkronPilihTokoDropdown()"
+            class="text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-700 rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-500">
+            <option value="ALL">Semua 6 Toko</option>
+          </select>
+
           <select id="sortSelect" onchange="renderProduk()"
-            class="text-xs font-semibold bg-white border border-slate-200 text-slate-700 rounded-xl px-3.5 py-2 focus:outline-none focus:border-emerald-500">
-            <option value="default">Urutkan: Terbaru</option>
+            class="text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-700 rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-500">
+            <option value="default">Urutkan: Default</option>
             <option value="harga-asc">Harga: Termurah</option>
             <option value="harga-desc">Harga: Termahal</option>
             <option value="stok-desc">Stok Terbanyak</option>
           </select>
+
+          <button onclick="resetFilter()"
+            class="text-xs font-bold text-slate-600 hover:text-emerald-700 bg-slate-100 hover:bg-emerald-50 px-3 py-2 rounded-xl transition-colors">
+            Reset
+          </button>
         </div>
       </div>
 
       <!-- Product Grid -->
       <div id="gridProduk" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+      <!-- Load More Controls -->
+      <div id="loadMoreWrap" class="hidden flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+        <button onclick="tampilkanLebihBanyak()"
+          class="px-5 py-2.5 bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-xs rounded-2xl shadow-xs transition-all">
+          Tampilkan 48 Produk Berikutnya
+        </button>
+        <button onclick="tampilkanSemuaProduk()"
+          class="px-5 py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs rounded-2xl shadow-xs transition-all">
+          Tampilkan Semua Hasil
+        </button>
+      </div>
     </section>
   </main>
 
@@ -327,37 +353,120 @@
       <div class="flex items-center gap-2">
         <span class="font-extrabold text-slate-800 text-sm">Pusat<span class="text-emerald-600">Mart</span></span>
         <span>•</span>
-        <span>Marketplace Terpadu Multi-Toko</span>
+        <span>Kelompok 2 (Sub-Tim 3B) — Integrasi 6 Database Toko Sembako MongoDB</span>
       </div>
-      <div class="flex items-center gap-4">
-        <button onclick="bukaModal('modalDaftarToko')" class="hover:text-emerald-600 transition-colors">Direktori Toko</button>
-        <button onclick="bukaModal('modalTransaksi')" class="hover:text-emerald-600 transition-colors">Riwayat Belanja</button>
-        <button onclick="reset16Database()" class="hover:text-slate-800 transition-colors">Pulihkan Katalog Awal</button>
+      <div class="flex flex-wrap items-center gap-4">
+        <button onclick="bukaMonitorDB()" class="hover:text-emerald-600 font-semibold transition-colors">Monitor Agregasi</button>
+        <button onclick="bukaModal('modalDaftarToko')" class="hover:text-emerald-600 transition-colors">Direktori 6 Toko</button>
+        <button onclick="sinkronUlangBersih()" class="text-amber-700 hover:text-amber-800 font-semibold transition-colors">Sinkron Ulang Database</button>
       </div>
     </div>
   </footer>
 
-  <!-- Modal Direktori 16 Toko -->
-  <div id="modalDaftarToko" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-4xl w-full p-6 shadow-2xl max-h-[88vh] overflow-y-auto animate-modal">
-      <div class="flex justify-between items-center border-b border-slate-100 pb-4 mb-5">
+  <!-- Modal Database Center Monitor, MongoDB Aggregation & Import JSON Anggota -->
+  <div id="modalMonitorDB" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto animate-modal space-y-5">
+      <div class="flex justify-between items-center border-b border-slate-100 pb-4">
         <div>
-          <h3 class="font-extrabold text-lg text-slate-900">Direktori 16 Official Store</h3>
-          <p class="text-xs text-slate-500">Klik nama toko untuk melihat produk dari toko tersebut</p>
+          <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-700 px-2.5 py-0.5 rounded-full">MongoDB Native Analytics</span>
+          <h3 class="font-extrabold text-lg text-slate-900 mt-1">Monitor Database Center &amp; Integrasi JSON</h3>
         </div>
-        <button onclick="tutupModal('modalDaftarToko')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">&times;</button>
+        <button onclick="tutupModal('modalMonitorDB')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">&times;</button>
       </div>
-      <div id="gridTokoCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+      <!-- Tabs -->
+      <div class="flex gap-2 border-b border-slate-100 pb-3">
+        <button onclick="switchMonitorTab('tabAgregasi')" id="btnTabAgregasi"
+          class="px-4 py-2 text-xs font-bold rounded-xl bg-emerald-600 text-white transition-all">
+          1. Ringkasan Agregasi per Toko ($group)
+        </button>
+        <button onclick="switchMonitorTab('tabImportJSON')" id="btnTabImportJSON"
+          class="px-4 py-2 text-xs font-bold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+          2. Import JSON Anggota
+        </button>
+      </div>
+
+      <!-- Tab 1: MongoDB Aggregation -->
+      <div id="tabAgregasi" class="space-y-4">
+        <div id="agregasiCards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+        <div class="bg-slate-900 text-slate-200 rounded-2xl p-4 text-xs space-y-2">
+          <div class="flex items-center justify-between text-emerald-400 font-bold">
+            <span>Query MongoDB Aggregation yang Dijalankan Server:</span>
+            <span class="font-mono text-[10px] bg-slate-800 px-2 py-0.5 rounded">db_database_center.katalog_terintegrasi</span>
+          </div>
+          <pre class="overflow-x-auto text-[11px] text-amber-300 leading-relaxed">db.katalog_terintegrasi.aggregate([
+  { $group: {
+      _id: { nama_toko: "$nama_toko", sumber_db: "$sumber_db" },
+      jumlah_produk: { $sum: 1 },
+      total_stok: { $sum: { $max: ["$stok", 0] } },
+      rata_harga: { $avg: "$harga" },
+      nilai_aset: { $sum: { $multiply: ["$harga", { $max: ["$stok", 0] }] } }
+  }},
+  { $sort: { "_id.nama_toko": 1 } }
+])</pre>
+        </div>
+      </div>
+
+      <!-- Tab 2: Import JSON Anggota -->
+      <div id="tabImportJSON" class="hidden space-y-4">
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-900">
+          <b>Integrasi Fleksibel:</b> Tempel data JSON hasil ekspor MongoDB Compass. Sistem otomatis menyatukan variasi field (<code class="font-mono">id / id_produk / _id</code>, <code class="font-mono">name / nama_produk / nama_barang</code>, <code class="font-mono">price / harga / harga_jual</code>, <code class="font-mono">stock / stok</code>).
+        </div>
+
+        <form onsubmit="prosesImportJSON(event)" class="space-y-3 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Pilih Database Toko Tujuan</label>
+              <select id="impDatabaseSelect" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 bg-slate-50 font-semibold"></select>
+            </div>
+            <div class="flex items-end pb-1">
+              <label class="inline-flex items-center gap-2 cursor-pointer font-semibold text-slate-700">
+                <input type="checkbox" id="impModeReplace" class="rounded text-emerald-600" />
+                <span>Timpa data lama di toko ini (Replace)</span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between items-center mb-1">
+              <label class="font-bold text-slate-700">Payload JSON Produk (Object atau Array)</label>
+              <button type="button" onclick="isiContohJSON()" class="text-emerald-700 font-bold hover:underline">Isi Contoh JSON</button>
+            </div>
+            <textarea id="impJsonText" rows="6" required
+              placeholder='[{"id_produk": "PR099", "nama_produk": "Beras Pandan Wangi 5kg", "kategori": "Beras", "harga": 75000, "stok": 15, "satuan": "5 kg"}]'
+              class="w-full font-mono text-[11px] border border-slate-200 rounded-2xl p-3 bg-slate-900 text-emerald-300 focus:outline-none focus:border-emerald-500"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md transition-all">
+            Import ke DB Anggota &amp; Sinkronkan ke Database Center
+          </button>
+        </form>
+      </div>
     </div>
   </div>
 
-  <!-- Modal Riwayat Transaksi -->
+  <!-- Modal Direktori 6 Toko -->
+  <div id="modalDaftarToko" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full p-6 shadow-2xl max-h-[88vh] overflow-y-auto animate-modal">
+      <div class="flex justify-between items-center border-b border-slate-100 pb-4 mb-5">
+        <div>
+          <h3 class="font-extrabold text-lg text-slate-900">Direktori 6 Database Toko Anggota</h3>
+          <p class="text-xs text-slate-500">Klik kartu toko untuk memfilter produk milik toko tersebut di etalase</p>
+        </div>
+        <button onclick="tutupModal('modalDaftarToko')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">&times;</button>
+      </div>
+      <div id="gridTokoCards" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </div>
+  </div>
+
+  <!-- Modal Riwayat Transaksi & Log Write-Back -->
   <div id="modalTransaksi" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl max-h-[88vh] overflow-y-auto animate-modal">
       <div class="flex justify-between items-center border-b border-slate-100 pb-4 mb-5">
         <div>
-          <h3 class="font-extrabold text-lg text-slate-900">Riwayat Pesanan Saya</h3>
-          <p class="text-xs text-slate-500">Daftar transaksi yang telah selesai diproses</p>
+          <h3 class="font-extrabold text-lg text-slate-900">Riwayat Transaksi &amp; Bukti Write-Back Stok</h3>
+          <p class="text-xs text-slate-500">Tersimpan di <code class="font-mono">db_database_center.transaksi_pusat</code></p>
         </div>
         <button onclick="tutupModal('modalTransaksi')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">&times;</button>
       </div>
@@ -365,21 +474,31 @@
     </div>
   </div>
 
-  <!-- Modal Detail Produk & Metadata -->
+  <!-- Modal Detail Produk & Schema Mapping Inspector -->
   <div id="modalInspeksi" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-3xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto animate-modal">
-      <div class="flex justify-between items-center border-b border-slate-100 pb-4 mb-4">
-        <h3 class="font-extrabold text-lg text-slate-900">Detail Produk &amp; Struktur Data</h3>
+    <div class="bg-white rounded-3xl max-w-3xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto animate-modal space-y-4">
+      <div class="flex justify-between items-center border-b border-slate-100 pb-4">
+        <div>
+          <h3 class="font-extrabold text-lg text-slate-900">Inspeksi Schema Mapping &amp; Two-Way Sync</h3>
+          <p class="text-xs text-slate-500">Perbandingan dokumen asli di database toko vs. format standar pusat</p>
+        </div>
         <button onclick="tutupModal('modalInspeksi')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">&times;</button>
       </div>
-      <p id="inspeksiSubtitle" class="text-xs text-slate-600 mb-4 bg-emerald-50 border border-emerald-200 text-emerald-900 px-3.5 py-2.5 rounded-xl"></p>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-emerald-50 border border-emerald-200 text-emerald-900 px-3.5 py-2.5 rounded-xl text-xs">
+        <span id="inspeksiSubtitle"></span>
+        <button id="btnRestockDemo" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg transition-all">
+          +10 Restock (Uji Write-Back)
+        </button>
+      </div>
+
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
         <div>
-          <div class="font-bold text-amber-700 mb-1.5">Dokumen Sumber Toko</div>
+          <div class="font-bold text-amber-700 mb-1.5">1. Dokumen Sumber (Skema Asli Toko)</div>
           <pre id="jsonAsli" class="bg-slate-900 text-amber-300 p-3.5 rounded-2xl overflow-x-auto leading-relaxed"></pre>
         </div>
         <div>
-          <div class="font-bold text-emerald-700 mb-1.5">Dokumen Terintegrasi Pusat</div>
+          <div class="font-bold text-emerald-700 mb-1.5">2. Dokumen Terintegrasi (db_database_center)</div>
           <pre id="jsonPusat" class="bg-slate-900 text-emerald-300 p-3.5 rounded-2xl overflow-x-auto leading-relaxed"></pre>
         </div>
       </div>
@@ -391,36 +510,50 @@
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl animate-modal">
       <div class="flex justify-between items-center border-b border-slate-100 pb-4 mb-4">
         <div>
-          <h3 class="font-extrabold text-lg text-slate-900">Tambah Produk ke Toko</h3>
-          <p class="text-xs text-slate-500">Produk baru akan langsung tampil di etalase utama</p>
+          <h3 class="font-extrabold text-lg text-slate-900">Tambah Produk ke DB Toko</h3>
+          <p class="text-xs text-slate-500">Otomatis menyesuaikan skema toko &amp; sinkron ke pusat</p>
         </div>
         <button onclick="tutupModal('modalTambah')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">&times;</button>
       </div>
-      <form onsubmit="simpanProdukBaru(event)" class="space-y-3.5 text-sm">
+      <form onsubmit="simpanProdukBaru(event)" class="space-y-3 text-sm">
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Toko Tujuan</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Database Toko</label>
           <select id="inpDatabaseToko" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs bg-slate-50 focus:bg-white focus:border-emerald-500 focus:outline-none"></select>
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Kode SKU / Produk</label>
-          <input id="inpKode" required placeholder="Contoh: FSH-09 atau RT-09" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs focus:border-emerald-500 focus:outline-none" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Nama Produk</label>
-          <input id="inpNama" required placeholder="Contoh: Kemeja Flanel Kotak atau Lampu Belajar" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs focus:border-emerald-500 focus:outline-none" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Harga (Rp)</label>
-            <input id="inpHarga" type="number" required placeholder="125000" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs focus:border-emerald-500 focus:outline-none" />
+            <label class="block text-xs font-bold text-slate-700 mb-1">ID / Kode Produk</label>
+            <input id="inpKode" required placeholder="PRD-K2-011 / PR011" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs focus:border-emerald-500 focus:outline-none" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Stok Awal</label>
-            <input id="inpStok" type="number" required placeholder="15" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs focus:border-emerald-500 focus:outline-none" />
+            <input id="inpStok" type="number" min="1" required placeholder="25" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs focus:border-emerald-500 focus:outline-none" />
           </div>
         </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nama Produk</label>
+          <input id="inpNama" required placeholder="Contoh: Beras Pandan Wangi 5kg" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs focus:border-emerald-500 focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Kategori</label>
+            <input id="inpKategori" required placeholder="Beras / Rice" value="Sembako" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs focus:border-emerald-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Satuan</label>
+            <input id="inpSatuan" required placeholder="Karung / Pack" value="Pcs" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs focus:border-emerald-500 focus:outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Harga (Rp - Numerik)</label>
+          <input id="inpHarga" type="number" min="500" required placeholder="75000" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs focus:border-emerald-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">URL Gambar Produk (Opsional)</label>
+          <input id="inpGambar" type="url" placeholder="Otomatis terisi gambar sesuai nama produk jika dikosongkan" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs focus:border-emerald-500 focus:outline-none" />
+        </div>
         <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-md shadow-emerald-600/20 transition-all">
-          Simpan &amp; Tampilkan di Etalase
+          Simpan &amp; Sinkronkan ke Pusat
         </button>
       </form>
     </div>
@@ -428,29 +561,30 @@
 
   <!-- Modal Sukses Checkout -->
   <div id="modalSuksesCheckout" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl animate-modal space-y-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl animate-modal space-y-4">
       <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto animate-pulse-glow">
         <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
         </svg>
       </div>
       <div>
-        <h3 class="font-extrabold text-xl text-slate-900">Pembayaran Berhasil!</h3>
+        <h3 class="font-extrabold text-xl text-slate-900">Checkout &amp; Write-Back Sukses!</h3>
         <p id="suksesTrxKode" class="text-xs font-mono text-emerald-700 font-bold mt-1"></p>
-        <p class="text-xs text-slate-500 mt-2">Pesanan Anda telah diteruskan ke masing-masing toko dan stok produk telah diperbarui.</p>
+        <p class="text-xs text-slate-500 mt-1.5">Stok telah dikurangi (<code class="font-mono">$inc</code>) di <code class="font-mono">db_database_center</code> sekaligus di database toko asal:</p>
       </div>
+      <div id="suksesWritebackList" class="bg-slate-900 text-emerald-300 font-mono text-[10px] text-left p-3 rounded-2xl max-h-32 overflow-y-auto space-y-1"></div>
       <div class="bg-slate-50 rounded-2xl p-3 text-xs flex justify-between font-bold text-slate-800">
-        <span>Total Dibayar</span>
+        <span>Total Pembayaran</span>
         <span id="suksesTrxTotal" class="text-emerald-700"></span>
       </div>
       <div class="flex gap-2">
         <button onclick="tutupModal('modalSuksesCheckout'); bukaModal('modalTransaksi');"
           class="flex-1 py-2.5 text-xs font-bold border border-slate-200 rounded-xl hover:bg-slate-50">
-          Lihat Pesanan
+          Lihat Riwayat
         </button>
         <button onclick="tutupModal('modalSuksesCheckout')"
           class="flex-1 py-2.5 text-xs font-bold bg-emerald-600 text-white rounded-xl hover:bg-emerald-700">
-          Belanja Lagi
+          Selesai
         </button>
       </div>
     </div>
@@ -462,8 +596,8 @@
       <div class="flex flex-col h-full overflow-hidden">
         <div class="flex justify-between items-center border-b border-slate-100 pb-4 mb-4">
           <div>
-            <h3 class="font-extrabold text-lg text-slate-900">Keranjang Belanja</h3>
-            <p class="text-xs text-slate-500">Multi-toko dalam sekali pembayaran</p>
+            <h3 class="font-extrabold text-lg text-slate-900">Keranjang Multi-Toko</h3>
+            <p class="text-xs text-slate-500">1 Checkout otomatis memotong stok di tiap DB toko asal</p>
           </div>
           <button onclick="tutupModal('drawerKeranjang')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">&times;</button>
         </div>
@@ -476,7 +610,7 @@
             <select id="metodeBayar" class="w-full text-xs font-semibold border border-slate-200 rounded-xl px-3 py-2 bg-slate-50">
               <option value="QRIS Instan">QRIS Instan (Bebas Biaya Admin)</option>
               <option value="Transfer Virtual Account">Transfer Virtual Account</option>
-              <option value="E-Wallet (GoPay / OVO / DANA)">E-Wallet (GoPay / OVO / DANA)</option>
+              <option value="Tunai Kasir">Tunai Kasir</option>
             </select>
           </div>
 
@@ -487,7 +621,7 @@
 
           <button onclick="prosesCheckout()"
             class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-2xl shadow-lg shadow-emerald-600/25 transition-all active:scale-98">
-            Checkout Sekarang
+            Checkout &amp; Sinkronkan Stok
           </button>
         </div>
       </div>
@@ -504,62 +638,160 @@
     let katalogData = [];
     let tokoData = [];
     let transaksiData = [];
+    let agregasiData = [];
     let keranjang = [];
     let wishlistSet = new Set();
-    let filterAktif = "Semua";
+    let tokoAktif = "ALL";
+    let kategoriAktif = "Semua";
+    let batasTampil = 48;
 
-    // Curated High-Res Product Photos (Mapped by SKU + Smart Keyword Fallback)
-    const FOTO_PRODUK_MAP = {
-      "FSH-01": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80", // Kemeja Linen Putih
-      "FSH-02": "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=600&q=80", // Jaket Denim
-      "FSH-03": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80", // Hoodie Hitam
-      "FSH-04": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80", // Blazer Kasual
-      "FSH-05": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80", // Pashmina Silk
-      "FSH-06": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80", // Sneakers Kanvas
-      "FSH-07": "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=600&q=80", // Cardigan Rajut
-      "FSH-08": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80", // Kaos Cotton
-      "RT-01":  "https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=600&q=80", // Set Toples Kaca
-      "RT-02":  "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=600&q=80", // Rak Dapur
-      "RT-03":  "https://images.unsplash.com/photo-1584990347449-a8f1f8953543?auto=format&fit=crop&w=600&q=80", // Wajan Anti Lengket
-      "RT-04":  "https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=600&q=80", // Alat Pel Lantai
-      "RT-05":  "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80", // Lampu Meja Tidur
-      "RT-06":  "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=600&q=80", // Teko Listrik
-      "RT-07":  "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=600&q=80", // Container Box Storage
-      "RT-08":  "https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=600&q=80"  // Blender Portable
+    // Identitas visual tiap toko anggota (6 Toko)
+    const PROFIL_TOKO_VISUAL = {
+      db_serbaserbi: {
+        banner: "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=600&q=80",
+        badgeBg: "bg-emerald-600/95 text-white",
+        softBg: "bg-emerald-50 border-emerald-200 text-emerald-800",
+        accentBorder: "border-emerald-600 ring-2 ring-emerald-500/20",
+        tagline: "Minimarket, Minuman & Titipan"
+      },
+      db_sembako_teung: {
+        banner: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80",
+        badgeBg: "bg-amber-500/95 text-slate-950",
+        softBg: "bg-amber-50 border-amber-200 text-amber-900",
+        accentBorder: "border-amber-500 ring-2 ring-amber-500/20",
+        tagline: "Sembako Lengkap, Gas & Galon"
+      },
+      db_lumora_mart: {
+        banner: "https://images.unsplash.com/photo-1588964895597-cfccd6e2dbf9?auto=format&fit=crop&w=600&q=80",
+        badgeBg: "bg-sky-600/95 text-white",
+        softBg: "bg-sky-50 border-sky-200 text-sky-900",
+        accentBorder: "border-sky-600 ring-2 ring-sky-500/20",
+        tagline: "Bahan Pokok & Bumbu Dapur"
+      },
+      db_toko_sembako_makyun: {
+        banner: "https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=600&q=80",
+        badgeBg: "bg-violet-600/95 text-white",
+        softBg: "bg-violet-50 border-violet-200 text-violet-900",
+        accentBorder: "border-violet-600 ring-2 ring-violet-500/20",
+        tagline: "Sembako Harian & Kebersihan"
+      },
+      db_april_mart: {
+        banner: "https://images.unsplash.com/photo-1534723452862-4c874018d66d?auto=format&fit=crop&w=600&q=80",
+        badgeBg: "bg-rose-600/95 text-white",
+        softBg: "bg-rose-50 border-rose-200 text-rose-900",
+        accentBorder: "border-rose-600 ring-2 ring-rose-500/20",
+        tagline: "Sembako & Kebutuhan Pokok"
+      },
+      db_sinaloa: {
+        banner: "https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?auto=format&fit=crop&w=600&q=80",
+        badgeBg: "bg-cyan-600/95 text-white",
+        softBg: "bg-cyan-50 border-cyan-200 text-cyan-900",
+        accentBorder: "border-cyan-600 ring-2 ring-cyan-500/20",
+        tagline: "Grosir Sembako, Segar & Beku"
+      }
     };
 
-    function dapatkanGambarProduk(p) {
-      if (FOTO_PRODUK_MAP[p.kode_produk]) return FOTO_PRODUK_MAP[p.kode_produk];
-      const nama = (p.nama_produk || "").toLowerCase();
-      if (nama.includes("kemeja") || nama.includes("flanel")) return FOTO_PRODUK_MAP["FSH-01"];
-      if (nama.includes("jaket") || nama.includes("denim")) return FOTO_PRODUK_MAP["FSH-02"];
-      if (nama.includes("hoodie") || nama.includes("sweater")) return FOTO_PRODUK_MAP["FSH-03"];
-      if (nama.includes("blazer") || nama.includes("jas")) return FOTO_PRODUK_MAP["FSH-04"];
-      if (nama.includes("hijab") || nama.includes("pashmina")) return FOTO_PRODUK_MAP["FSH-05"];
-      if (nama.includes("sepatu") || nama.includes("sneaker")) return FOTO_PRODUK_MAP["FSH-06"];
-      if (nama.includes("cardigan") || nama.includes("rajut")) return FOTO_PRODUK_MAP["FSH-07"];
-      if (nama.includes("kaos") || nama.includes("tee")) return FOTO_PRODUK_MAP["FSH-08"];
-      if (nama.includes("toples")) return FOTO_PRODUK_MAP["RT-01"];
-      if (nama.includes("rak")) return FOTO_PRODUK_MAP["RT-02"];
-      if (nama.includes("wajan") || nama.includes("panci")) return FOTO_PRODUK_MAP["RT-03"];
-      if (nama.includes("pel") || nama.includes("sapu")) return FOTO_PRODUK_MAP["RT-04"];
-      if (nama.includes("lampu")) return FOTO_PRODUK_MAP["RT-05"];
-      if (nama.includes("teko") || nama.includes("kettle")) return FOTO_PRODUK_MAP["RT-06"];
-      if (nama.includes("box") || nama.includes("container")) return FOTO_PRODUK_MAP["RT-07"];
-      if (nama.includes("blender") || nama.includes("juicer")) return FOTO_PRODUK_MAP["RT-08"];
-      return p.asal_kelompok === "Kelompok 1"
-        ? "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=600&q=80"
-        : "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80";
+    // Daftar kategori terpadu dengan foto mini-thumbnail
+    const KATEGORI_FILTER_LIST = [
+      { id: "Semua", label: "Semua Produk", img: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=160&q=80" },
+      { id: "Beras & Tepung", label: "Beras & Tepung", img: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=160&q=80" },
+      { id: "Minyak & Mentega", label: "Minyak & Santan", img: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=160&q=80" },
+      { id: "Telur & Bumbu", label: "Telur, Gula & Bumbu", img: "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=160&q=80" },
+      { id: "Bahan Segar & Beku", label: "Segar, Kaleng & Beku", img: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=160&q=80" },
+      { id: "Gas & Galon", label: "Gas LPG & Galon", img: "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=160&q=80" },
+      { id: "Mie & Makanan", label: "Mie, Pasta & Instan", img: "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=160&q=80" },
+      { id: "Minuman & Susu", label: "Air, Susu, Teh & Kopi", img: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=160&q=80" },
+      { id: "Roti & Snack", label: "Roti, Biskuit & Snack", img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=160&q=80" },
+      { id: "Kebersihan & Perlengkapan", label: "Kebersihan & Lainnya", img: "https://images.unsplash.com/photo-1585421514738-01798e348b17?auto=format&fit=crop&w=160&q=80" }
+    ];
+
+    // Normalisasi kategori lintas schema anggota (Indonesia, Inggris, & KAT-ID) menjadi kelompok utama
+    function normalisasiKategoriUtama(p) {
+      const raw = `${p.kategori_item || ""} ${p.nama_produk || ""}`.toLowerCase();
+      if (raw.includes("beras") || raw.includes("rice") || raw.includes("tepung") || raw.includes("flour") || raw.includes("tapioka") || raw.includes("maizena") || raw.includes("panir")) return "Beras & Tepung";
+      if (raw.includes("minyak") || raw.includes("oil") || raw.includes("margarin") || raw.includes("blue band") || raw.includes("palmia") || raw.includes("mentega") || raw.includes("santan") || raw.includes("coconut")) return "Minyak & Mentega";
+      if (raw.includes("gas") || raw.includes("lpg") || raw.includes("galon")) return "Gas & Galon";
+      if (raw.includes("fresh produce") || raw.includes("frozen") || raw.includes("canned") || raw.includes("dried") || raw.includes("legumes") || raw.includes("bawang") || raw.includes("cabai") || raw.includes("kentang") || raw.includes("tomat") || raw.includes("wortel") || raw.includes("jahe") || raw.includes("lengkuas") || raw.includes("kunyit") || raw.includes("sarden") || raw.includes("makarel") || raw.includes("kornet") || raw.includes("jagung manis") || raw.includes("kacang polong") || raw.includes("nugget") || raw.includes("sosis") || raw.includes("bakso") || raw.includes("siomay") || raw.includes("ikan teri") || raw.includes("ikan asin") || raw.includes("udang rebon") || raw.includes("kacang hijau") || raw.includes("kacang tanah") || raw.includes("kacang merah") || raw.includes("kedelai") || raw.includes("kacang tolo")) return "Bahan Segar & Beku";
+      if (raw.includes("telur") || raw.includes("eggs") || raw.includes("gula") || raw.includes("sugar") || raw.includes("garam") || raw.includes("kecap") || raw.includes("saus") || raw.includes("sauce") || raw.includes("bumbu") || raw.includes("seasoning") || raw.includes("royco") || raw.includes("masako") || raw.includes("ajinomoto") || raw.includes("lada") || raw.includes("ketumbar") || raw.includes("jinten") || raw.includes("kayu manis") || raw.includes("kaldu")) return "Telur & Bumbu";
+      if (raw.includes("mie") || raw.includes("mi ") || raw.includes("indomie") || raw.includes("sedaap") || raw.includes("supermi") || raw.includes("sarimi") || raw.includes("pop mie") || raw.includes("instant food") || raw.includes("pasta") || raw.includes("bihun") || raw.includes("soun") || raw.includes("makaroni") || raw.includes("spageti")) return "Mie & Makanan";
+      if (raw.includes("air mineral") || raw.includes("aqua") || raw.includes("le minerale") || raw.includes("es jeruk") || raw.includes("susu") || raw.includes("milk") || raw.includes("teh") || raw.includes("kopi") || raw.includes("cokelat bubuk") || raw.includes("beverages") || raw.includes("minuman")) return "Minuman & Susu";
+      if (raw.includes("roti") || raw.includes("aoka") || raw.includes("biskuit") || raw.includes("wafer") || raw.includes("wafello") || raw.includes("khong guan") || raw.includes("cookies") || raw.includes("basreng") || raw.includes("keripik") || raw.includes("kerupuk") || raw.includes("chitato") || raw.includes("kacang atom") || raw.includes("kacang kulit") || raw.includes("snack")) return "Roti & Snack";
+      return "Kebersihan & Perlengkapan";
     }
 
-    const formatRp = (n) => "Rp " + Number(n).toLocaleString("id-ID");
+    // 35+ Foto Produk Sembako & Minimarket Spesifik
+    const FOTO_KATA_KUNCI = [
+      { keys: ["beras"], url: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80", emoji: "🌾", bg: "#fef3c7" },
+      { keys: ["tepung", "terigu", "tapioka", "maizena", "panir"], url: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=600&q=80", emoji: "🥡", bg: "#f1f5f9" },
+      { keys: ["minyak"], url: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80", emoji: "🫗", bg: "#fef9c3" },
+      { keys: ["margarin", "blue band", "palmia", "mentega"], url: "https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&w=600&q=80", emoji: "🧈", bg: "#fef08a" },
+      { keys: ["santan"], url: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=600&q=80", emoji: "🥥", bg: "#f8fafc" },
+      { keys: ["gas", "lpg", "bright gas"], url: "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=600&q=80", emoji: "🔥", bg: "#dcfce7" },
+      { keys: ["galon"], url: "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=600&q=80", emoji: "💧", bg: "#e0f2fe" },
+      { keys: ["air mineral", "aqua", "le minerale"], url: "https://images.unsplash.com/photo-1560023907-5f339617ea30?auto=format&fit=crop&w=600&q=80", emoji: "🥤", bg: "#e0f2fe" },
+      { keys: ["es jeruk", "jeruk"], url: "https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=600&q=80", emoji: "🍊", bg: "#ffedd5" },
+      { keys: ["susu", "frisian flag", "indomilk", "ultra milk", "dancow"], url: "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=600&q=80", emoji: "🥛", bg: "#eff6ff" },
+      { keys: ["teh", "sariwangi", "sosro"], url: "https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?auto=format&fit=crop&w=600&q=80", emoji: "🍵", bg: "#ecfdf5" },
+      { keys: ["kopi", "kapal api", "good day", "cokelat bubuk"], url: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=600&q=80", emoji: "☕", bg: "#f5ebe0" },
+      { keys: ["telur"], url: "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=600&q=80", emoji: "🥚", bg: "#fef3c7" },
+      { keys: ["gula"], url: "https://images.unsplash.com/photo-1581441363689-1f3c3c414635?auto=format&fit=crop&w=600&q=80", emoji: "🍯", bg: "#fffbeb" },
+      { keys: ["garam"], url: "https://images.unsplash.com/photo-1518110925495-5fe2fda0442c?auto=format&fit=crop&w=600&q=80", emoji: "🧂", bg: "#f8fafc" },
+      { keys: ["kecap"], url: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=600&q=80", emoji: "🍶", bg: "#f3e8ff" },
+      { keys: ["saus", "saori"], url: "https://images.unsplash.com/photo-1472476443507-c7a5948772fc?auto=format&fit=crop&w=600&q=80", emoji: "🌶️", bg: "#fee2e2" },
+      { keys: ["royco", "masako", "bumbu", "ajinomoto", "lada", "ketumbar", "kunyit", "jinten", "kayu manis", "kaldu"], url: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80", emoji: "🍲", bg: "#ffedd5" },
+      { keys: ["bawang", "cabai", "kentang", "tomat", "wortel", "jahe", "lengkuas", "timun", "kol"], url: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80", emoji: "🥬", bg: "#dcfce7" },
+      { keys: ["sarden", "makarel", "kornet", "jagung manis", "kacang polong"], url: "https://images.unsplash.com/photo-1534483509719-3feaee7c30da?auto=format&fit=crop&w=600&q=80", emoji: "🥫", bg: "#fee2e2" },
+      { keys: ["nugget", "sosis", "bakso", "siomay"], url: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=80", emoji: "🍢", bg: "#ffedd5" },
+      { keys: ["ikan teri", "ikan asin", "udang rebon"], url: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80", emoji: "🐟", bg: "#e0f2fe" },
+      { keys: ["indomie", "mie", "mi ", "sedaap", "supermi", "sarimi", "pop mie", "bihun", "soun", "spageti", "makaroni"], url: "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=600&q=80", emoji: "🍜", bg: "#fef3c7" },
+      { keys: ["roti", "aoka"], url: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80", emoji: "🍞", bg: "#ffedd5" },
+      { keys: ["cookies", "chocochips"], url: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80", emoji: "🍪", bg: "#fef3c7" },
+      { keys: ["biskuit", "wafer", "wafello", "khong guan", "roma"], url: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=600&q=80", emoji: "🧇", bg: "#fef9c3" },
+      { keys: ["basreng", "keripik", "kerupuk", "chitato"], url: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=600&q=80", emoji: "🍟", bg: "#fee2e2" },
+      { keys: ["kacang", "kedelai"], url: "https://images.unsplash.com/photo-1567892320421-1c657571ea4a?auto=format&fit=crop&w=600&q=80", emoji: "🥜", bg: "#fef3c7" },
+      { keys: ["rinso", "so klin"], url: "https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=600&q=80", emoji: "🧺", bg: "#dbeafe" },
+      { keys: ["sunlight", "mama lemon", "wipol"], url: "https://images.unsplash.com/photo-1585421514738-01798e348b17?auto=format&fit=crop&w=600&q=80", emoji: "🍋", bg: "#dcfce7" },
+      { keys: ["lifebuoy", "nuvo", "sabun"], url: "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=600&q=80", emoji: "🧼", bg: "#fce7f3" },
+      { keys: ["tisu", "cup"], url: "https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=600&q=80", emoji: "🧻", bg: "#f1f5f9" },
+      { keys: ["baygon", "hit", "korek"], url: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80", emoji: "🕯️", bg: "#f3e8ff" }
+    ];
+
+    function cariMetaVisualProduk(p) {
+      const nama = (p.nama_produk || "").toLowerCase();
+      for (const item of FOTO_KATA_KUNCI) {
+        if (item.keys.some((k) => nama.includes(k))) return item;
+      }
+      return {
+        url: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80",
+        emoji: "🛒",
+        bg: "#ecfdf5"
+      };
+    }
+
+    function buatFallbackSVG(nama, emoji = "🛒", bg = "#ecfdf5") {
+      const label = (nama || "Produk").slice(0, 22).replace(/[<>&'"]/g, "");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+        <rect width="400" height="300" fill="${bg}"/>
+        <circle cx="200" cy="128" r="56" fill="#ffffff" fill-opacity="0.85"/>
+        <text x="200" y="146" font-size="52" text-anchor="middle">${emoji}</text>
+        <text x="200" y="222" font-family="sans-serif" font-size="16" font-weight="700" fill="#1e293b" text-anchor="middle">${label}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function dapatkanGambarProduk(p) {
+      if (p.gambar_url) return p.gambar_url;
+      return cariMetaVisualProduk(p).url;
+    }
+
+    const formatRp = (n) => "Rp " + Math.round(Number(n)).toLocaleString("id-ID");
 
     function showToast(msg) {
       const t = document.getElementById("toast");
       document.getElementById("toastMsg").textContent = msg;
       t.classList.remove("hidden");
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 3200);
+      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 3400);
     }
 
     async function muatDataCenter() {
@@ -570,48 +802,166 @@
           katalogData = json.katalog;
           tokoData = json.toko;
           transaksiData = json.transaksi;
+          agregasiData = json.agregasiToko || [];
+
+          if (json.infoServer) {
+            const totalToko = tokoData.length;
+            document.getElementById("dbActiveCount").textContent =
+              `${json.infoServer.total_db_aktif} Database Aktif (${totalToko} Toko + 1 Pusat)`;
+            document.getElementById("navTokoCount").textContent = `${totalToko} Toko`;
+          }
+
           updateStatistik();
+          renderStoreShowcase();
+          renderCategoryStrip();
+          isiDropdownTokoFilter();
           renderProduk();
           renderTokoDirectory();
           renderTransaksi();
+          renderAgregasiMonitor();
         }
       } catch (err) {
-        document.getElementById("liveStatusText").textContent = "Koneksi Terputus";
+        document.getElementById("liveStatusText").textContent = "Koneksi ke Server / MongoDB Terputus";
+        document.getElementById("statusDot").classList.replace("bg-emerald-400", "bg-rose-500");
       }
     }
 
     function updateStatistik() {
       document.getElementById("statToko").textContent = tokoData.length;
-      document.getElementById("statTokoBadge").textContent = tokoData.length;
       document.getElementById("statProduk").textContent = katalogData.length;
       document.getElementById("statTrx").textContent = transaksiData.length;
-      const totalStok = katalogData.reduce((acc, p) => acc + Number(p.stok), 0);
-      document.getElementById("statStok").textContent = totalStok;
+      const totalStok = katalogData.reduce((acc, p) => acc + Math.max(0, Number(p.stok) || 0), 0);
+      document.getElementById("statStok").textContent = totalStok.toLocaleString("id-ID");
+    }
+
+    function renderStoreShowcase() {
+      const grid = document.getElementById("storeShowcaseGrid");
+      const btnAll = document.getElementById("btnSemuaTokoPill");
+      if (tokoAktif === "ALL") {
+        btnAll.className = "text-xs font-bold px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white shadow-xs transition-all";
+      } else {
+        btnAll.className = "text-xs font-bold px-3.5 py-1.5 rounded-xl bg-slate-200/80 hover:bg-slate-300 text-slate-700 transition-all";
+      }
+
+      grid.innerHTML = tokoData
+        .map((t) => {
+          const vis = PROFIL_TOKO_VISUAL[t.nama_database] || PROFIL_TOKO_VISUAL.db_serbaserbi;
+          const isSelected = tokoAktif === t.nama_database;
+          const countItem = katalogData.filter((p) => p.sumber_db === t.nama_database).length;
+
+          return `
+          <button onclick="pilihTokoCepat('${t.nama_database}')"
+            class="group text-left bg-white rounded-2xl overflow-hidden border-2 transition-all hover:shadow-lg hover:-translate-y-0.5 ${
+              isSelected ? vis.accentBorder + " shadow-md" : "border-slate-200/80"
+            }">
+            <div class="relative h-24 bg-slate-100 overflow-hidden">
+              <img src="${vis.banner}" alt="${t.nama_toko}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/20 to-transparent"></div>
+              <span class="absolute top-2.5 left-2.5 text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-xs ${vis.badgeBg}">
+                ${t.pemilik_anggota}
+              </span>
+              <span class="absolute top-2.5 right-2.5 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-white/90 text-slate-900">
+                ${countItem} Produk
+              </span>
+              <div class="absolute bottom-2 left-3 right-3">
+                <h3 class="font-extrabold text-sm text-white truncate">${t.nama_toko}</h3>
+              </div>
+            </div>
+            <div class="p-3 flex items-center justify-between gap-2 bg-white">
+              <div class="min-w-0">
+                <p class="text-[11px] text-slate-500 truncate">${vis.tagline}</p>
+                <p class="text-[10px] font-mono font-semibold text-emerald-700 truncate mt-0.5">${t.nama_database}.${t.nama_collection}</p>
+              </div>
+              <span class="w-7 h-7 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                isSelected ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-500 group-hover:bg-emerald-50 group-hover:text-emerald-700"
+              }">
+                →
+              </span>
+            </div>
+          </button>`;
+        })
+        .join("");
+    }
+
+    function renderCategoryStrip() {
+      const strip = document.getElementById("categoryStrip");
+      strip.innerHTML = KATEGORI_FILTER_LIST.map((cat) => {
+        const active = kategoriAktif === cat.id;
+        return `
+        <button onclick="setKategoriFilter('${cat.id}')"
+          class="shrink-0 flex items-center gap-2.5 px-3 py-2 rounded-2xl border text-xs font-bold transition-all ${
+            active
+              ? "bg-emerald-600 text-white border-emerald-600 shadow-sm shadow-emerald-600/20"
+              : "bg-white text-slate-700 border-slate-200/90 hover:border-emerald-400 hover:bg-emerald-50/40"
+          }">
+          <img src="${cat.img}" alt="${cat.label}" class="w-7 h-7 rounded-lg object-cover shrink-0 bg-slate-100" />
+          <span>${cat.label}</span>
+        </button>`;
+      }).join("");
+    }
+
+    function isiDropdownTokoFilter() {
+      const sel = document.getElementById("storeFilterSelect");
+      sel.innerHTML =
+        `<option value="ALL">Semua ${tokoData.length} Toko (${katalogData.length} Item)</option>` +
+        tokoData
+          .map((t) => `<option value="${t.nama_database}">${t.nama_toko} — ${t.pemilik_anggota}</option>`)
+          .join("");
+      sel.value = tokoAktif;
+    }
+
+    function pilihTokoCepat(namaDb) {
+      tokoAktif = tokoAktif === namaDb && namaDb !== "ALL" ? "ALL" : namaDb;
+      batasTampil = 48;
+      document.getElementById("storeFilterSelect").value = tokoAktif;
+      renderStoreShowcase();
+      renderProduk();
+    }
+
+    function sinkronPilihTokoDropdown() {
+      tokoAktif = document.getElementById("storeFilterSelect").value;
+      batasTampil = 48;
+      renderStoreShowcase();
+      renderProduk();
+    }
+
+    function setKategoriFilter(katId) {
+      kategoriAktif = katId;
+      batasTampil = 48;
+      renderCategoryStrip();
+      renderProduk();
+    }
+
+    function resetLimitDanRender() {
+      batasTampil = 48;
+      renderProduk();
+    }
+
+    function tampilkanLebihBanyak() {
+      batasTampil += 48;
+      renderProduk();
+    }
+
+    function tampilkanSemuaProduk() {
+      batasTampil = 99999;
+      renderProduk();
     }
 
     function resetFilter() {
       document.getElementById("searchInput").value = "";
-      setFilter("Semua");
-    }
-
-    function setFilter(val) {
-      filterAktif = val;
-      document.querySelectorAll(".cat-card").forEach((card) => {
-        card.classList.remove("border-emerald-600", "bg-emerald-50/40");
-        card.classList.add("border-transparent");
-      });
-      const activeCard = document.getElementById("catCard-" + val);
-      if (activeCard) {
-        activeCard.classList.remove("border-transparent");
-        activeCard.classList.add("border-emerald-600", "bg-emerald-50/40");
-      }
+      tokoAktif = "ALL";
+      kategoriAktif = "Semua";
+      batasTampil = 48;
+      document.getElementById("storeFilterSelect").value = "ALL";
+      document.getElementById("sortSelect").value = "default";
+      renderStoreShowcase();
+      renderCategoryStrip();
       renderProduk();
     }
 
-    function toggleWishlist(key, btnEl) {
-      if (wishlistSet.has(key)) {
-        wishlistSet.delete(key);
-      } else {
+    function toggleWishlist(key) {
+      if (wishlistSet.has(key)) wishlistSet.delete(key);
+      else {
         wishlistSet.add(key);
         showToast("Disimpan ke Wishlist");
       }
@@ -622,102 +972,134 @@
       const q = document.getElementById("searchInput").value.toLowerCase();
       const sortVal = document.getElementById("sortSelect").value;
       const grid = document.getElementById("gridProduk");
+      const loadMoreWrap = document.getElementById("loadMoreWrap");
 
       let filtered = katalogData
-        .map((item, originalIdx) => ({ ...item, _idx: originalIdx }))
+        .map((item, originalIdx) => ({
+          ...item,
+          _idx: originalIdx,
+          _katUtama: normalisasiKategoriUtama(item)
+        }))
         .filter((p) => {
-          const cocokKel = filterAktif === "Semua" || p.asal_kelompok === filterAktif;
+          const cocokToko = tokoAktif === "ALL" || p.sumber_db === tokoAktif;
+          const cocokKat = kategoriAktif === "Semua" || p._katUtama === kategoriAktif;
           const cocokCari =
             p.nama_produk.toLowerCase().includes(q) ||
             p.nama_toko.toLowerCase().includes(q) ||
-            p.kode_produk.toLowerCase().includes(q);
-          return cocokKel && cocokCari;
+            p.kode_produk.toLowerCase().includes(q) ||
+            p.sumber_db.toLowerCase().includes(q) ||
+            (p.kategori_item || "").toLowerCase().includes(q);
+          return cocokToko && cocokKat && cocokCari;
         });
 
       if (sortVal === "harga-asc") filtered.sort((a, b) => a.harga - b.harga);
       else if (sortVal === "harga-desc") filtered.sort((a, b) => b.harga - a.harga);
       else if (sortVal === "stok-desc") filtered.sort((a, b) => b.stok - a.stok);
 
+      const visible = filtered.slice(0, batasTampil);
+
+      document.getElementById("hasilFilterCounter").textContent =
+        `Menampilkan ${visible.length} dari ${filtered.length} hasil (Total Katalog: ${katalogData.length})`;
+
+      if (filtered.length > batasTampil) {
+        loadMoreWrap.classList.remove("hidden");
+      } else {
+        loadMoreWrap.classList.add("hidden");
+      }
+
       if (filtered.length === 0) {
         grid.innerHTML = `
           <div class="col-span-full bg-white rounded-3xl p-12 text-center border border-slate-200/80">
             <p class="font-bold text-slate-700 text-base">Produk tidak ditemukan</p>
-            <p class="text-xs text-slate-400 mt-1">Coba gunakan kata kunci pencarian lain atau tampilkan semua kategori.</p>
+            <p class="text-xs text-slate-400 mt-1">Coba kata kunci lain atau klik "Reset" untuk menampilkan semua produk.</p>
           </div>`;
         return;
       }
 
-      grid.innerHTML = filtered
+      grid.innerHTML = visible
         .map((p, i) => {
-          const isFashion = p.asal_kelompok === "Kelompok 1";
-          const tagLabel = isFashion ? "Fashion" : "Home Living";
-          const tagStyle = isFashion
-            ? "bg-indigo-600/90 text-white"
-            : "bg-amber-500/95 text-white";
-          const habis = p.stok <= 0;
+          const vis = PROFIL_TOKO_VISUAL[p.sumber_db] || PROFIL_TOKO_VISUAL.db_serbaserbi;
+          const belumDijual = p.harga <= 0 || p.is_dijual === false;
+          const habis = p.stok <= 0 || belumDijual;
+          const metaVis = cariMetaVisualProduk(p);
           const imgUrl = dapatkanGambarProduk(p);
+          const fallbackDataUri = buatFallbackSVG(p.nama_produk, metaVis.emoji, metaVis.bg);
           const wishKey = `${p.sumber_db}_${p.kode_produk}`;
           const isLiked = wishlistSet.has(wishKey);
-          const delayMs = Math.min(i * 45, 450);
+          const delayMs = Math.min(i * 15, 240);
+
+          let stokBadgeClass = "bg-slate-100 text-slate-700";
+          let stokText = `Stok: ${p.stok}`;
+          if (belumDijual) {
+            stokBadgeClass = "bg-slate-200 text-slate-600";
+            stokText = "Non-Jual";
+          } else if (p.stok <= 0) {
+            stokBadgeClass = "bg-rose-100 text-rose-700";
+            stokText = "Habis";
+          } else if (p.stok <= 10) {
+            stokBadgeClass = "bg-amber-100 text-amber-800";
+            stokText = `Sisa ${p.stok}`;
+          }
 
           return `
           <article style="animation-delay: ${delayMs}ms"
-            class="animate-card group bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-xl hover:shadow-slate-200/70 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+            class="animate-card group bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-xl hover:shadow-slate-200/70 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
             <div>
-              <!-- Image Wrapper -->
               <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden">
                 <img src="${imgUrl}" alt="${p.nama_produk}" loading="lazy"
-                  onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80';"
-                  class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ease-out ${habis ? 'grayscale opacity-60' : ''}" />
+                  onerror="this.onerror=null;this.src='${fallbackDataUri}';"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out ${habis ? 'grayscale opacity-65' : ''}" />
 
-                <!-- Category Pill -->
-                <span class="absolute top-3 left-3 text-[10px] font-bold px-2.5 py-1 rounded-full backdrop-blur-md shadow-xs ${tagStyle}">
-                  ${tagLabel}
+                <span class="absolute top-3 left-3 text-[10px] font-bold px-2.5 py-1 rounded-full backdrop-blur-md shadow-xs ${vis.badgeBg}">
+                  ${p.nama_toko}
                 </span>
 
-                <!-- Wishlist Button -->
-                <button onclick="toggleWishlist('${wishKey}', this)" title="Simpan Favorit"
-                  class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/85 backdrop-blur-md hover:bg-white flex items-center justify-center shadow-xs transition-transform active:scale-125">
+                <button onclick="toggleWishlist('${wishKey}')" title="Simpan Favorit"
+                  class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur-md hover:bg-white flex items-center justify-center shadow-xs transition-transform active:scale-125">
                   <svg class="w-4 h-4 ${isLiked ? 'text-rose-500 fill-rose-500' : 'text-slate-600'}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                   </svg>
                 </button>
 
-                <!-- Hover Quick Detail Button -->
+                <span class="absolute bottom-3 left-3 text-[10px] font-semibold px-2 py-0.5 rounded-lg bg-white/90 text-slate-700 backdrop-blur-xs shadow-xs">
+                  ${p._katUtama}
+                </span>
+
                 <button onclick="lihatInspeksi(${p._idx})"
-                  class="opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 absolute bottom-3 right-3 bg-slate-900/85 hover:bg-slate-900 text-white text-[11px] font-semibold px-3 py-1.5 rounded-xl backdrop-blur-md flex items-center gap-1.5">
-                  <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  class="sm:opacity-0 sm:group-hover:opacity-100 sm:translate-y-1 sm:group-hover:translate-y-0 transition-all duration-300 absolute bottom-3 right-3 bg-slate-900/90 hover:bg-slate-900 text-white text-[10px] font-semibold px-2.5 py-1.5 rounded-xl backdrop-blur-md flex items-center gap-1">
+                  <svg class="w-3 h-3 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
                   </svg>
-                  Detail Data
+                  JSON
                 </button>
               </div>
 
-              <!-- Product Info -->
               <div class="p-4">
-                <!-- Store Verified Badge -->
-                <div class="flex items-center gap-1.5 text-[11px] text-slate-500 font-medium mb-1">
-                  <span class="w-3.5 h-3.5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-[9px] font-extrabold">✓</span>
-                  <span class="truncate">${p.nama_toko}</span>
+                <div class="flex items-center justify-between gap-1 text-[11px] text-slate-400 font-medium mb-1">
+                  <span class="font-mono truncate">${p.sumber_db}</span>
+                  <span class="font-mono text-[10px] shrink-0">#${p.kode_produk}</span>
                 </div>
 
                 <h3 class="font-bold text-[15px] text-slate-900 line-clamp-1 group-hover:text-emerald-700 transition-colors">
                   ${p.nama_produk}
                 </h3>
 
-                <div class="flex items-center justify-between mt-2.5">
-                  <div class="text-lg font-extrabold text-emerald-700">${formatRp(p.harga)}</div>
-                  <div class="flex items-center gap-1 text-[11px] font-semibold text-amber-500">
-                    <span>★ 4.9</span>
-                    <span class="text-slate-300">•</span>
-                    <span class="${habis ? 'text-rose-600' : 'text-slate-500'}">Stok ${p.stok}</span>
+                ${p.penitip ? `<div class="mt-1"><span class="inline-block text-[10px] font-semibold bg-purple-50 text-purple-700 border border-purple-200 px-2 py-0.5 rounded-md">Titipan: ${p.penitip}</span></div>` : ""}
+
+                <div class="flex items-end justify-between mt-3 gap-2">
+                  <div>
+                    <div class="text-base sm:text-lg font-extrabold text-emerald-700 leading-none">
+                      ${p.harga > 0 ? formatRp(p.harga) : "<span class='text-xs text-slate-400 font-semibold'>Harga Belum Diatur</span>"}
+                    </div>
+                    <div class="text-[10px] text-slate-400 mt-1">Satuan: ${p.satuan || "pcs"}</div>
                   </div>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg shrink-0 ${stokBadgeClass}">
+                    ${stokText}
+                  </span>
                 </div>
               </div>
             </div>
 
-            <!-- Card Footer CTA -->
             <div class="px-4 pb-4">
               <button onclick="tambahKeKeranjang('${p.kode_produk}', '${p.sumber_db}')" ${habis ? "disabled" : ""}
                 class="w-full py-2.5 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 ${
@@ -728,7 +1110,7 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                 </svg>
-                ${habis ? "Stok Habis" : "Tambah ke Keranjang"}
+                ${belumDijual ? "Tidak Dijual" : p.stok <= 0 ? "Stok Habis" : "Tambah ke Keranjang"}
               </button>
             </div>
           </article>`;
@@ -740,41 +1122,50 @@
       const container = document.getElementById("gridTokoCards");
       container.innerHTML = tokoData
         .map((t) => {
-          const isK1 = t.asal_kelompok === "Kelompok 1";
+          const vis = PROFIL_TOKO_VISUAL[t.nama_database] || PROFIL_TOKO_VISUAL.db_serbaserbi;
           return `
-          <div onclick="filterByToko('${t.nama_toko}')"
-            class="cursor-pointer group p-3.5 rounded-2xl border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/40 transition-all">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isK1 ? 'bg-indigo-100 text-indigo-700' : 'bg-amber-100 text-amber-800'}">
-                ${t.kategori_usaha}
+          <div onclick="filterByToko('${t.nama_database}')"
+            class="cursor-pointer group rounded-2xl border border-slate-200 hover:border-emerald-500 overflow-hidden bg-white hover:shadow-md transition-all">
+            <div class="h-24 relative overflow-hidden">
+              <img src="${vis.banner}" alt="${t.nama_toko}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 to-transparent"></div>
+              <span class="absolute top-2.5 left-2.5 text-[10px] font-bold px-2 py-0.5 rounded-full ${vis.badgeBg}">
+                ${t.kode_toko} • ${t.pemilik_anggota}
               </span>
-              <span class="text-[10px] font-mono text-slate-400">${t.kode_toko}</span>
+              <div class="absolute bottom-2 left-3 font-extrabold text-white text-sm">${t.nama_toko}</div>
             </div>
-            <div class="font-bold text-sm text-slate-900 group-hover:text-emerald-700 truncate">${t.nama_toko}</div>
-            <div class="text-[11px] text-slate-500 mt-0.5">Owner: ${t.pemilik_anggota}</div>
-            <div class="text-[10px] font-mono text-slate-400 mt-2 truncate">${t.nama_database}</div>
+            <div class="p-3.5 space-y-1.5">
+              <div class="text-xs text-slate-600">${t.kategori_usaha}</div>
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">${t.nama_database}.${t.nama_collection}</span>
+                <span class="text-xs font-bold text-slate-800">${t.jumlah_item || 0} Item</span>
+              </div>
+            </div>
           </div>`;
         })
         .join("");
     }
 
-    function filterByToko(namaToko) {
+    function filterByToko(namaDb) {
       tutupModal("modalDaftarToko");
-      document.getElementById("searchInput").value = namaToko;
-      setFilter("Semua");
+      tokoAktif = namaDb;
+      batasTampil = 48;
+      document.getElementById("storeFilterSelect").value = namaDb;
+      renderStoreShowcase();
+      renderProduk();
       document.getElementById("katalogSection").scrollIntoView({ behavior: "smooth" });
     }
 
     function renderTransaksi() {
       const container = document.getElementById("listTransaksi");
       if (transaksiData.length === 0) {
-        container.innerHTML = `<p class="text-slate-400 text-center py-8">Belum ada riwayat pesanan.</p>`;
+        container.innerHTML = `<p class="text-slate-400 text-center py-8">Belum ada riwayat transaksi. Coba checkout produk untuk menguji Two-Way Stock Sync!</p>`;
         return;
       }
       container.innerHTML = transaksiData
         .map(
           (trx) => `
-        <div class="p-4 border border-slate-200 rounded-2xl bg-slate-50/70 space-y-2">
+        <div class="p-4 border border-slate-200 rounded-2xl bg-slate-50/70 space-y-2.5">
           <div class="flex justify-between items-center">
             <span class="font-mono font-bold text-slate-900">${trx.kode_transaksi}</span>
             <span class="font-extrabold text-emerald-700 text-sm">${formatRp(trx.total_pembayaran)}</span>
@@ -785,39 +1176,181 @@
               .map((i) => `<div class="flex justify-between text-slate-700"><span>${i.nama_produk} <span class="text-slate-400">(${i.nama_toko})</span></span><span class="font-semibold">x${i.qty}</span></div>`)
               .join("")}
           </div>
+          ${trx.writeback_log ? `
+            <div class="bg-slate-900 text-emerald-300 font-mono text-[10px] p-2.5 rounded-xl space-y-0.5">
+              <div class="text-slate-400 font-sans font-bold text-[10px] mb-1">Log Write-Back ke Database Anggota:</div>
+              ${trx.writeback_log.map((w) => `<div>✓ ${w.sumber_db}.${w.collection} → ${w.operasi}</div>`).join("")}
+            </div>` : ""}
         </div>`
         )
         .join("");
+    }
+
+    function renderAgregasiMonitor() {
+      const container = document.getElementById("agregasiCards");
+      if (!agregasiData || agregasiData.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400">Data agregasi belum tersedia.</p>`;
+        return;
+      }
+      container.innerHTML = agregasiData
+        .map((ag) => {
+          const vis = PROFIL_TOKO_VISUAL[ag._id.sumber_db] || PROFIL_TOKO_VISUAL.db_serbaserbi;
+          return `
+          <div class="p-4 rounded-2xl border ${vis.softBg} space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold truncate">${ag._id.nama_toko}</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white text-slate-700 border border-slate-200 shrink-0">${ag._id.sumber_db}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1 text-xs">
+              <div class="bg-white p-2.5 rounded-xl border border-slate-100">
+                <div class="text-[10px] text-slate-400">Jenis Produk</div>
+                <div class="font-extrabold text-slate-900 text-base">${ag.jumlah_produk} Item</div>
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-slate-100">
+                <div class="text-[10px] text-slate-400">Total Stok Unit</div>
+                <div class="font-extrabold text-emerald-700 text-base">${ag.total_stok.toLocaleString("id-ID")} Unit</div>
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-slate-100">
+                <div class="text-[10px] text-slate-400">Rata-rata Harga ($avg)</div>
+                <div class="font-bold text-slate-800">${formatRp(ag.rata_harga)}</div>
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-slate-100">
+                <div class="text-[10px] text-slate-400">Nilai Aset Inventaris</div>
+                <div class="font-bold text-slate-800">${formatRp(ag.nilai_aset)}</div>
+              </div>
+            </div>
+          </div>`;
+        })
+        .join("");
+    }
+
+    function bukaMonitorDB() {
+      const sel = document.getElementById("impDatabaseSelect");
+      sel.innerHTML = tokoData
+        .map((t) => `<option value="${t.nama_database}">${t.nama_database} — ${t.nama_toko} (${t.pemilik_anggota})</option>`)
+        .join("");
+      bukaModal("modalMonitorDB");
+    }
+
+    function switchMonitorTab(tabId) {
+      document.getElementById("tabAgregasi").classList.add("hidden");
+      document.getElementById("tabImportJSON").classList.add("hidden");
+      document.getElementById(tabId).classList.remove("hidden");
+
+      const btn1 = document.getElementById("btnTabAgregasi");
+      const btn2 = document.getElementById("btnTabImportJSON");
+      if (tabId === "tabAgregasi") {
+        btn1.className = "px-4 py-2 text-xs font-bold rounded-xl bg-emerald-600 text-white transition-all";
+        btn2.className = "px-4 py-2 text-xs font-bold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all";
+      } else {
+        btn2.className = "px-4 py-2 text-xs font-bold rounded-xl bg-emerald-600 text-white transition-all";
+        btn1.className = "px-4 py-2 text-xs font-bold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all";
+      }
+    }
+
+    function isiContohJSON() {
+      const db = document.getElementById("impDatabaseSelect").value;
+      let sample;
+      if (db === "db_serbaserbi") {
+        sample = [
+          { nama_produk: "Teh Pucuk Harum 350ml", kategori: "Minuman", jenis_kepemilikan: "milik_toko", penitip: null, harga_jual: 4000, hpp: 2800, stok: 30, satuan: "botol", is_dijual: true, status_persetujuan: "approved" }
+        ];
+      } else if (db === "db_lumora_mart") {
+        sample = [
+          { id_produk: "PR011", nama_produk: "Kopi Bubuk Robusta", kategori: "Minuman", harga: 14000, stok: 25, satuan: "250 gram" }
+        ];
+      } else if (db === "db_april_mart") {
+        sample = [
+          { _id: "PRD-K2-011", store_id: "APRIL-MART-K2", nama_produk: "Beras Pandan Wangi 5kg", kategori_id: "KAT-01", satuan: "Karung", harga: 75000, stok: 45 }
+        ];
+      } else if (db === "db_sinaloa") {
+        sample = [
+          { nama_barang: "Beras Ramos 5 kg", kategori: "Rice", id_toko: "SNL", satuan: "pack", ukuran_kemasan: "5 kg", harga: 75000, stok: 50 }
+        ];
+      } else {
+        sample = [
+          { id: 37, name: "Minyak Goreng Filma 2L", category: "Minyak & Mentega", price: 36000, stock: 20, unit: "Pouch" }
+        ];
+      }
+      document.getElementById("impJsonText").value = JSON.stringify(sample, null, 2);
+    }
+
+    async function prosesImportJSON(e) {
+      e.preventDefault();
+      let parsed;
+      try {
+        parsed = JSON.parse(document.getElementById("impJsonText").value);
+      } catch (err) {
+        showToast("Format JSON tidak valid! Periksa tanda kurung/koma.");
+        return;
+      }
+
+      const payload = {
+        nama_database: document.getElementById("impDatabaseSelect").value,
+        mode_replace: document.getElementById("impModeReplace").checked,
+        dokumen_json: parsed
+      };
+
+      const res = await fetch("/api/import-member-json", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      if (json.sukses) {
+        showToast(json.pesan);
+        tutupModal("modalMonitorDB");
+        await muatDataCenter();
+      } else {
+        showToast(json.pesan || "Gagal mengimpor JSON");
+      }
     }
 
     function lihatInspeksi(idx) {
       const p = katalogData[idx];
       if (!p) return;
       document.getElementById("inspeksiSubtitle").innerHTML =
-        `Sumber Database: <b>${p.sumber_db}.${p.sumber_collection}</b> → Terintegrasi ke <b>db_database_center.katalog_terintegrasi</b>`;
+        `Sumber: <b>${p.sumber_db}.${p.sumber_collection}</b> (${p.field_kode_asli} / ${p.field_stok_asli}) → <b>db_database_center</b>`;
       document.getElementById("jsonAsli").textContent = JSON.stringify(p.raw_asli, null, 2);
       const { raw_asli, ...bersih } = p;
       document.getElementById("jsonPusat").textContent = JSON.stringify(bersih, null, 2);
+
+      const btnRestock = document.getElementById("btnRestockDemo");
+      btnRestock.onclick = async () => {
+        const res = await fetch("/api/restock", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ kode_produk: p.kode_produk, sumber_db: p.sumber_db, jumlah: 10 })
+        });
+        const json = await res.json();
+        if (json.sukses) {
+          showToast(json.pesan);
+          await muatDataCenter();
+          const updatedIdx = katalogData.findIndex((x) => x.kode_produk === p.kode_produk && x.sumber_db === p.sumber_db);
+          if (updatedIdx >= 0) lihatInspeksi(updatedIdx);
+        }
+      };
+
       bukaModal("modalInspeksi");
     }
 
-    async function jalankanSinkronisasi(btn) {
+    async function jalankanSinkronisasi() {
       const icon = document.getElementById("iconSync");
       icon.classList.add("animate-spin");
       const res = await fetch("/api/integrasi", { method: "POST" });
       const json = await res.json();
       setTimeout(() => icon.classList.remove("animate-spin"), 600);
       if (json.sukses) {
-        showToast("Katalog dari 16 toko berhasil diperbarui");
+        showToast(json.pesan);
         await muatDataCenter();
       }
     }
 
-    async function reset16Database() {
+    async function sinkronUlangBersih() {
       const res = await fetch("/api/seed-16-db", { method: "POST" });
       const json = await res.json();
       if (json.sukses) {
-        showToast("Katalog awal 16 toko berhasil dipulihkan");
+        showToast(json.pesan);
         await muatDataCenter();
       }
     }
@@ -825,7 +1358,7 @@
     function bukaModalTambah() {
       const sel = document.getElementById("inpDatabaseToko");
       sel.innerHTML = tokoData
-        .map((t) => `<option value="${t.nama_database}">${t.nama_toko} — ${t.kategori_usaha}</option>`)
+        .map((t) => `<option value="${t.nama_database}">${t.nama_toko} (${t.nama_database})</option>`)
         .join("");
       bukaModal("modalTambah");
     }
@@ -836,8 +1369,11 @@
         nama_database: document.getElementById("inpDatabaseToko").value,
         kode: document.getElementById("inpKode").value,
         nama_produk: document.getElementById("inpNama").value,
+        kategori: document.getElementById("inpKategori").value,
+        satuan: document.getElementById("inpSatuan").value,
         harga: document.getElementById("inpHarga").value,
-        stok: document.getElementById("inpStok").value
+        stok: document.getElementById("inpStok").value,
+        gambar_url: document.getElementById("inpGambar").value
       };
       const res = await fetch("/api/produk", {
         method: "POST",
@@ -848,19 +1384,18 @@
       if (json.sukses) {
         tutupModal("modalTambah");
         e.target.reset();
-        showToast("Produk baru berhasil ditambahkan ke etalase!");
+        showToast(json.pesan);
         await muatDataCenter();
       }
     }
 
     function tambahKeKeranjang(kode, sumberDb) {
       const p = katalogData.find((item) => item.kode_produk === kode && item.sumber_db === sumberDb);
-      if (!p) return;
+      if (!p || p.harga <= 0 || p.is_dijual === false) return;
       const ada = keranjang.find((k) => k.kode_produk === kode && k.sumber_db === sumberDb);
       if (ada) {
-        if (ada.qty < p.stok) {
-          ada.qty++;
-        } else {
+        if (ada.qty < p.stok) ada.qty++;
+        else {
           showToast("Jumlah sudah mencapai batas stok tersedia");
           return;
         }
@@ -869,7 +1404,6 @@
       }
       updateKeranjangUI();
 
-      // Trigger bounce animation on Cart button
       const navBtn = document.getElementById("btnKeranjangNav");
       navBtn.classList.remove("animate-cart-pop");
       void navBtn.offsetWidth;
@@ -882,13 +1416,9 @@
       const item = keranjang[idx];
       if (!item) return;
       const nextQty = item.qty + delta;
-      if (nextQty <= 0) {
-        keranjang.splice(idx, 1);
-      } else if (nextQty <= item.stok) {
-        item.qty = nextQty;
-      } else {
-        showToast("Melebihi stok yang tersedia");
-      }
+      if (nextQty <= 0) keranjang.splice(idx, 1);
+      else if (nextQty <= item.stok) item.qty = nextQty;
+      else showToast("Melebihi stok yang tersedia");
       updateKeranjangUI();
     }
 
@@ -904,7 +1434,7 @@
               </svg>
             </div>
             <p class="text-xs font-bold text-slate-600">Keranjang belanjamu masih kosong</p>
-            <p class="text-[11px] text-slate-400">Yuk pilih produk favorit dari 16 toko pilihan!</p>
+            <p class="text-[11px] text-slate-400">Pilih produk dari beberapa toko berbeda untuk menguji transaksi lintas DB!</p>
           </div>`;
         document.getElementById("totalKeranjang").textContent = "Rp 0";
         return;
@@ -919,7 +1449,7 @@
           <div class="p-3 border border-slate-200/90 rounded-2xl flex items-center gap-3 bg-slate-50/50">
             <img src="${imgUrl}" alt="${item.nama_produk}" class="w-14 h-14 rounded-xl object-cover shrink-0" />
             <div class="flex-1 min-w-0">
-              <div class="text-[10px] font-semibold text-emerald-700 truncate">${item.nama_toko}</div>
+              <div class="text-[10px] font-semibold text-emerald-700 truncate">${item.nama_toko} <span class="font-mono text-slate-400">(${item.sumber_db})</span></div>
               <div class="font-bold text-xs text-slate-900 truncate">${item.nama_produk}</div>
               <div class="font-extrabold text-xs text-slate-700 mt-0.5">${formatRp(item.harga)}</div>
             </div>
@@ -955,8 +1485,16 @@
         tutupModal("drawerKeranjang");
         document.getElementById("suksesTrxKode").textContent = json.transaksi.kode_transaksi;
         document.getElementById("suksesTrxTotal").textContent = formatRp(json.transaksi.total_pembayaran);
+
+        const wbContainer = document.getElementById("suksesWritebackList");
+        wbContainer.innerHTML = (json.transaksi.writeback_log || [])
+          .map((w) => `<div>✓ ${w.sumber_db}.${w.collection} → ${w.operasi}</div>`)
+          .join("");
+
         bukaModal("modalSuksesCheckout");
         await muatDataCenter();
+      } else {
+        showToast(json.pesan || "Checkout gagal");
       }
     }
 
